@@ -1,0 +1,101 @@
+{
+  "updated": "2026-10-22",
+  "breeds": [
+    {
+      "id": "kienyeji",
+      "tag": "dual",
+      "color": "speckled",
+      "show": true,
+      "prices": { "d1": 110, "w1": 150, "w2": 180, "w3": 220, "m1": 260 },
+      "name": { "en": "Improved Kienyeji", "sw": "Kienyeji Walioboreshwa" },
+      "note": {
+        "en": "Hardy birds that do well free-range on a mixed diet. Hens start laying at about 5 to 6 months.",
+        "sw": "Kuku wagumu wanaostawi wakifugwa huru kwa chakula mchanganyiko. Huanza kutaga katika miezi 5 hadi 6."
+      }
+    },
+    {
+      "id": "kuroiler",
+      "tag": "dual",
+      "color": "striped",
+      "show": true,
+      "prices": { "d1": 105, "w1": 145, "w2": 175, "w3": 215, "m1": 250 },
+      "name": { "en": "Kuroiler", "sw": "Kuroiler" },
+      "note": {
+        "en": "Grows fast and heavy but still forages like kienyeji. Good for both meat and eggs.",
+        "sw": "Hukua haraka na kuwa wazito, lakini bado hujitafutia chakula kama kienyeji. Wazuri kwa nyama na mayai."
+      }
+    },
+    {
+      "id": "sasso",
+      "tag": "dual",
+      "color": "red",
+      "show": true,
+      "prices": { "d1": 125, "w1": 165, "w2": 195, "w3": 235, "m1": 280 },
+      "name": { "en": "Sasso", "sw": "Sasso" },
+      "note": {
+        "en": "Strong, coloured birds that gain weight quickly and lay well. A favourite for meat.",
+        "sw": "Kuku imara wenye rangi, huongeza uzito haraka na hutaga vizuri. Hupendwa sana kwa nyama."
+      }
+    },
+    {
+      "id": "rainbow",
+      "tag": "dual",
+      "color": "rainbow",
+      "show": true,
+      "prices": { "d1": 120, "w1": 160, "w2": 190, "w3": 230, "m1": 270 },
+      "name": { "en": "Rainbow Rooster", "sw": "Rainbow Rooster" },
+      "note": {
+        "en": "Colourful and hardy. Suits free-range and semi-free-range farms.",
+        "sw": "Wana rangi nyingi na ni wagumu. Wanafaa kufugwa huru au nusu huru."
+      }
+    },
+    {
+      "id": "kenbro",
+      "tag": "dual",
+      "color": "golden",
+      "show": true,
+      "prices": { "d1": 110, "w1": 150, "w2": 180, "w3": 220, "m1": 260 },
+      "name": { "en": "Kenbro", "sw": "Kenbro" },
+      "note": {
+        "en": "Kenyan dual-purpose breed. Heavier than kienyeji and quick to mature.",
+        "sw": "Aina ya Kenya ya mayai na nyama. Wazito kuliko kienyeji na hukomaa haraka."
+      }
+    },
+    {
+      "id": "australorp",
+      "tag": "dual",
+      "color": "black",
+      "show": true,
+      "prices": { "d1": 130, "w1": 170, "w2": 200, "w3": 240, "m1": 290 },
+      "name": { "en": "Black Australorp", "sw": "Black Australorp" },
+      "note": {
+        "en": "Calm, heavy black birds and steady layers of brown eggs.",
+        "sw": "Kuku weusi wazito na watulivu, hutaga mayai ya kahawia kwa uthabiti."
+      }
+    },
+    {
+      "id": "layers",
+      "tag": "eggs",
+      "color": "brown",
+      "show": true,
+      "prices": { "d1": 140, "w1": 180, "w2": 210, "w3": 250, "m1": 300 },
+      "name": { "en": "Layers", "sw": "Kuku wa Mayai" },
+      "note": {
+        "en": "Bred for eggs. Start laying at about 18 to 20 weeks when well fed.",
+        "sw": "Wamezalishwa kwa ajili ya mayai. Huanza kutaga katika wiki 18 hadi 20 wakilishwa vizuri."
+      }
+    },
+    {
+      "id": "broilers",
+      "tag": "meat",
+      "color": "yellow",
+      "show": true,
+      "prices": { "d1": 95, "w1": 140, "w2": null, "w3": null, "m1": null },
+      "name": { "en": "Broilers", "sw": "Kuku wa Nyama (Broiler)" },
+      "note": {
+        "en": "Bred for meat. Ready for market in 5 to 6 weeks on broiler feeds.",
+        "sw": "Wamezalishwa kwa ajili ya nyama. Tayari kuuzwa katika wiki 5 hadi 6 wakilishwa chakula cha broiler."
+      }
+    }
+  ]
+}
