@@ -476,7 +476,7 @@ p{margin:0}
         <path d="M19.6 27.2l-4.6 1.8 4.7 1.6z" style="fill:var(--beak)"/>
         <circle cx="24.4" cy="26.2" r="1.3" style="fill:var(--eye)"/>
       </svg>
-      <span><span class="brand-name" data-shop="name">THU's Poultry</span><span class="brand-sub" data-t="brandSub">Chicks · Nyeri, Kenya</span></span>
+      <span><span class="brand-name" data-shop="name">THU's Poultry</span><span class="brand-sub" data-t="brandSub">Chicks, incubators &amp; farm power · Nyeri</span></span>
     </a>
     <nav class="nav" data-ta="navLabel" aria-label="Sections">
       <a href="#breeds" data-t="navBreeds">Breeds &amp; prices</a>
@@ -630,6 +630,8 @@ p{margin:0}
             <div><dt data-t="totN">Number of chicks</dt><dd id="totN">0</dd></div>
             <div><dt data-t="totTransport">Transport</dt><dd id="totTransport">—</dd></div>
             <div class="grand"><dt data-t="totSum">Chicks total</dt><dd id="totSum">KSh 0</dd></div>
+            <div><dt data-t="totDeposit">50% deposit, pay after ordering</dt><dd id="totDeposit">KSh 0</dd></div>
+            <div><dt data-t="totBalance">Balance, pay on delivery</dt><dd id="totBalance">KSh 0</dd></div>
           </dl>
           <p class="warn" id="minWarn" hidden></p>
         </div>
@@ -929,7 +931,7 @@ const COUNTY_MENU = ["Nyeri", ...COUNTIES.filter(c => c !== "Nyeri")];
 
 const T = {
   en: {
-    navLabel: "Sections", langLabel: "Language", brandSub: "Chicks · Nyeri, Kenya",
+    navLabel: "Sections", langLabel: "Language", brandSub: "Chicks, incubators & farm power · Nyeri",
     navBreeds: "Breeds & prices", navDelivery: "Delivery", navOrder: "Order", navCare: "Chick care", navFaq: "Questions",
     heroTitleA: "Healthy chicks from one day old, for ", heroTitleEm: "Nyeri and all of Kenya", heroTitleB: ".",
     heroLead: "Improved kienyeji, Kuroiler, Sasso, layers, broilers and more. Collect from our farm in Nyeri, get same-day delivery within Nyeri County, or have them sent in ventilated chick boxes to any county.",
@@ -970,6 +972,8 @@ const T = {
     cartTitle: "Chicks", cartEmpty: "No chicks added yet. Pick a breed in the price list and tap Add to order.", cartBrowse: "Go to the price list",
     each: "each", remove: "Remove {breed}",
     totN: "Number of chicks", totSum: "Chicks total", totTransport: "Transport",
+    totDeposit: "50% deposit, pay after ordering", totBalance: "Balance, pay on delivery",
+    msgDeposit: "Deposit (50%): KSh {dep}, I will pay to M-Pesa Till {till}. Balance on delivery: KSh {bal}.",
     trPickup: "Free, you collect", trFree: "Free within Nyeri", trChoose: "Choose your county",
     warnMinLocal: "Orders within Nyeri start at {min} chicks. Add {more} more.",
     warnMinCountry: "Orders sent outside Nyeri start at {min} chicks. Add {more} more.",
@@ -998,19 +1002,19 @@ const T = {
     zones: {
       A: { name: "Nyeri County", when: "Same day", how: "Collect at the farm, or we bring them to your gate or nearest stage.",
            cost: "Free for 100 chicks or more. Smaller orders: KSh 200–400, depending on distance.", short: "KSh 200–400",
-           pay: "M-Pesa or cash when you receive them." },
+           pay: "50% deposit by M-Pesa after ordering. Balance by M-Pesa or cash when you receive them." },
       B: { name: "Mt Kenya region & Nairobi", when: "Same evening or next morning", how: "Ventilated chick boxes on an early bus or parcel service to your town.",
-           cost: "About KSh 300–600 per box, paid to the parcel service.", short: "About KSh 300–600 per box", pay: "M-Pesa before dispatch." },
+           cost: "About KSh 300–600 per box, paid to the parcel service.", short: "About KSh 300–600 per box", pay: "50% deposit by M-Pesa after ordering. Balance on delivery." },
       C: { name: "Rest of Kenya", when: "Within 24–48 hours", how: "Ventilated chick boxes on an early bus or parcel service to your town.",
-           cost: "About KSh 500–1,000 per box, paid to the parcel service.", short: "About KSh 500–1,000 per box", pay: "M-Pesa before dispatch." },
+           cost: "About KSh 500–1,000 per box, paid to the parcel service.", short: "About KSh 500–1,000 per box", pay: "50% deposit by M-Pesa after ordering. Balance on delivery." },
       D: { name: "Remote counties", when: "Call us first", how: "We agree the safest route and travel day with you before you pay.",
-           cost: "Agreed on the phone.", short: "Agreed on the phone", pay: "M-Pesa once the route is agreed." }
+           cost: "Agreed on the phone.", short: "Agreed on the phone", pay: "50% deposit by M-Pesa once the route is agreed. Balance on delivery." }
     },
     stEyebrow: "Ordering", stTitle: "How ordering works",
     steps: [
       { t: "Choose breed, age and number", d: "Use the price list. Tell us if you need the chicks on a set date." },
       { t: "Send the order on WhatsApp", d: "Or call us. We confirm stock, the date and the transport cost." },
-      { t: "Pay with M-Pesa", d: "Till {till}. In Nyeri you can pay when the chicks arrive. Other counties pay before dispatch." },
+      { t: "Pay a 50% deposit", d: "After placing your order, pay half to M-Pesa Till {till} to confirm it. This applies to every order. You pay the balance on delivery." },
       { t: "Receive your chicks", d: "Collect at the farm, receive them at your gate in Nyeri, or pick up the box at your bus stage." }
     ],
     caEyebrow: "After delivery", caTitle: "The first four weeks",
@@ -1051,7 +1055,8 @@ const T = {
       { q: "What if some chicks die on the way?", a: "Send us a photo on the day you collect the box. We add the same number of chicks to your next order at no cost." },
       { q: "Are the chicks vaccinated?", a: "Day-old chicks are vaccinated against Marek's disease at the hatchery. Older chicks have had the vaccines due for their age, and we give you the record." },
       { q: "Can I book chicks in advance?", a: "Yes. Book at least 3 days ahead. For 500 chicks or more, book 1 to 2 weeks ahead so we can set them aside for you." },
-      { q: "How do I pay?", a: "M-Pesa Till {till}, or cash at the farm. Buyers outside Nyeri pay before we dispatch the chicks." }
+      { q: "How do I pay?", a: "Every order needs a 50% deposit to M-Pesa Till {till} after you place it. That confirms your order. You pay the balance on delivery, by M-Pesa or cash." },
+      { q: "What if I cancel my order?", a: "You can cancel, but any costs we have already spent on your order, such as transport and packing, are taken from your deposit. We refund the rest of the deposit to you." }
     ],
     ctEyebrow: "Visit us", ctTitle: "Visit or call the farm",
     ctLead: "We are in Nyeri County. Call ahead and we will give you directions and have your chicks ready.",
@@ -1081,7 +1086,7 @@ const T = {
     edFail: "Couldn't save just now. Check your connection and press Save prices again."
   },
   sw: {
-    navLabel: "Sehemu", langLabel: "Lugha", brandSub: "Vifaranga · Nyeri, Kenya",
+    navLabel: "Sehemu", langLabel: "Lugha", brandSub: "Vifaranga, viangulio na umeme wa shamba · Nyeri",
     navBreeds: "Aina na bei", navDelivery: "Usafirishaji", navOrder: "Agiza", navCare: "Utunzaji", navFaq: "Maswali",
     heroTitleA: "Vifaranga wenye afya kuanzia siku moja, kwa ", heroTitleEm: "Nyeri na Kenya nzima", heroTitleB: ".",
     heroLead: "Kienyeji walioboreshwa, Kuroiler, Sasso, kuku wa mayai, kuku wa nyama na wengine. Chukua shambani kwetu Nyeri, uletewe siku hiyo hiyo ndani ya Kaunti ya Nyeri, au tukutumie kwa masanduku yenye matundu ya hewa hadi kaunti yoyote.",
@@ -1122,6 +1127,8 @@ const T = {
     cartTitle: "Vifaranga", cartEmpty: "Bado hujaongeza vifaranga. Chagua aina kwenye orodha ya bei kisha bonyeza Ongeza kwenye oda.", cartBrowse: "Nenda kwenye orodha ya bei",
     each: "kila mmoja", remove: "Ondoa {breed}",
     totN: "Idadi ya vifaranga", totSum: "Jumla ya vifaranga", totTransport: "Usafiri",
+    totDeposit: "Amana ya 50%, lipa baada ya kuagiza", totBalance: "Salio, lipa ukipokea",
+    msgDeposit: "Amana (50%): KSh {dep}, nitalipa kwa M-Pesa Till {till}. Salio nikipokea: KSh {bal}.",
     trPickup: "Bure, unachukua mwenyewe", trFree: "Bure ndani ya Nyeri", trChoose: "Chagua kaunti yako",
     warnMinLocal: "Oda ndani ya Nyeri ni kuanzia vifaranga {min}. Ongeza {more} zaidi.",
     warnMinCountry: "Oda za kutumwa nje ya Nyeri ni kuanzia vifaranga {min}. Ongeza {more} zaidi.",
@@ -1150,19 +1157,19 @@ const T = {
     zones: {
       A: { name: "Kaunti ya Nyeri", when: "Siku hiyo hiyo", how: "Chukua shambani, au tunakuletea hadi langoni au kituo kilicho karibu.",
            cost: "Bure kwa vifaranga 100 au zaidi. Oda ndogo: KSh 200–400, kulingana na umbali.", short: "KSh 200–400",
-           pay: "M-Pesa au pesa taslimu ukiwapokea." },
+           pay: "Amana ya 50% kwa M-Pesa baada ya kuagiza. Salio kwa M-Pesa au pesa taslimu ukiwapokea." },
       B: { name: "Ukanda wa Mlima Kenya na Nairobi", when: "Jioni hiyo au asubuhi inayofuata", how: "Masanduku yenye matundu ya hewa kwa basi la asubuhi au huduma ya vifurushi hadi mji wako.",
-           cost: "Takriban KSh 300–600 kwa sanduku, hulipwa kwa kampuni ya usafiri.", short: "Takriban KSh 300–600 kwa sanduku", pay: "M-Pesa kabla ya kutuma." },
+           cost: "Takriban KSh 300–600 kwa sanduku, hulipwa kwa kampuni ya usafiri.", short: "Takriban KSh 300–600 kwa sanduku", pay: "Amana ya 50% kwa M-Pesa baada ya kuagiza. Salio ukipokea." },
       C: { name: "Sehemu nyingine za Kenya", when: "Ndani ya saa 24–48", how: "Masanduku yenye matundu ya hewa kwa basi la asubuhi au huduma ya vifurushi hadi mji wako.",
-           cost: "Takriban KSh 500–1,000 kwa sanduku, hulipwa kwa kampuni ya usafiri.", short: "Takriban KSh 500–1,000 kwa sanduku", pay: "M-Pesa kabla ya kutuma." },
+           cost: "Takriban KSh 500–1,000 kwa sanduku, hulipwa kwa kampuni ya usafiri.", short: "Takriban KSh 500–1,000 kwa sanduku", pay: "Amana ya 50% kwa M-Pesa baada ya kuagiza. Salio ukipokea." },
       D: { name: "Kaunti za mbali", when: "Tupigie kwanza", how: "Tunakubaliana nawe njia salama na siku ya safari kabla hujalipa.",
-           cost: "Tunakubaliana kwa simu.", short: "Tunakubaliana kwa simu", pay: "M-Pesa baada ya kukubaliana njia." }
+           cost: "Tunakubaliana kwa simu.", short: "Tunakubaliana kwa simu", pay: "Amana ya 50% kwa M-Pesa baada ya kukubaliana njia. Salio ukipokea." }
     },
     stEyebrow: "Kuagiza", stTitle: "Jinsi ya kuagiza",
     steps: [
       { t: "Chagua aina, umri na idadi", d: "Tumia orodha ya bei. Tuambie kama unawahitaji tarehe fulani." },
       { t: "Tuma oda kwa WhatsApp", d: "Au tupigie simu. Tunathibitisha upatikanaji, tarehe na gharama ya usafiri." },
-      { t: "Lipa kwa M-Pesa", d: "Till {till}. Ukiwa Nyeri unaweza kulipa vifaranga wakifika. Kaunti nyingine hulipa kabla ya kutuma." },
+      { t: "Lipa amana ya 50%", d: "Baada ya kuagiza, lipa nusu kwa M-Pesa Till {till} ili kuthibitisha oda. Hii ni kwa kila oda. Salio unalipa ukipokea." },
       { t: "Pokea vifaranga wako", d: "Chukua shambani, pokea langoni kwako ukiwa Nyeri, au chukua sanduku kwenye stendi ya basi." }
     ],
     caEyebrow: "Baada ya kuwapokea", caTitle: "Wiki nne za kwanza",
@@ -1203,7 +1210,8 @@ const T = {
       { q: "Itakuwaje vifaranga wakifa njiani?", a: "Tutumie picha siku hiyo hiyo unapochukua sanduku. Tutakuongezea idadi hiyo hiyo ya vifaranga bure kwenye oda yako ijayo." },
       { q: "Je, vifaranga wamechanjwa?", a: "Vifaranga wa siku moja wamechanjwa dhidi ya ugonjwa wa Marek's kwenye kituo cha kutotoa. Vifaranga wakubwa wamepata chanjo zinazostahili umri wao, na tunakupa rekodi yake." },
       { q: "Naweza kuweka oda mapema?", a: "Ndiyo. Weka oda angalau siku 3 kabla. Kwa vifaranga 500 au zaidi, weka oda wiki 1 hadi 2 kabla ili tukutengee." },
-      { q: "Nalipaje?", a: "M-Pesa Till {till}, au pesa taslimu shambani. Wanunuzi wa nje ya Nyeri hulipa kabla hatujatuma vifaranga." }
+      { q: "Nalipaje?", a: "Kila oda inahitaji amana ya 50% kwa M-Pesa Till {till} baada ya kuagiza. Hiyo inathibitisha oda yako. Salio unalipa ukipokea, kwa M-Pesa au pesa taslimu." },
+      { q: "Itakuwaje nikighairi oda?", a: "Unaweza kughairi, lakini gharama ambazo tumeshatumia kwa oda yako, kama usafiri na kufunga mzigo, zitakatwa kutoka kwenye amana yako. Kiasi kinachobaki cha amana tunakurudishia." }
     ],
     ctEyebrow: "Tutembelee", ctTitle: "Tembelea au piga simu shambani",
     ctLead: "Tuko Kaunti ya Nyeri. Piga simu kwanza tukupe maelekezo na kukuandalia vifaranga wako.",
@@ -1391,6 +1399,8 @@ function buildMessage() {
     L.push(`• ${nm(b)} (${T[lang].ages[l.age]}) × ${l.qty} @ KSh ${money(p)} = KSh ${money(p * l.qty)}`);
   });
   L.push(t("msgTotal", { total: money(sum), n: money(n) }));
+  const dep = depositOf(sum);
+  L.push(t("msgDeposit", { dep: money(dep), bal: money(sum - dep) }));
   L.push("");
   if (form.method === "pickup") {
     L.push(t("msgPickup"));
@@ -1407,10 +1417,15 @@ function buildMessage() {
   return L.join("\n");
 }
 
+/* Half the order total, rounded up to the next shilling. */
+const depositOf = sum => Math.ceil(sum / 2);
+
 function renderSummary() {
   const { n, sum } = totals();
   $("#totN").textContent = money(n);
   $("#totSum").textContent = "KSh " + money(sum);
+  $("#totDeposit").textContent = "KSh " + money(depositOf(sum));
+  $("#totBalance").textContent = "KSh " + money(sum - depositOf(sum));
   $("#totTransport").textContent = transportText(n);
 
   const min = minOrder(), warn = $("#minWarn");
