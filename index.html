@@ -46,6 +46,9 @@
   --shine:#FFFFFF;
   --danger:#B3261E;
   --danger-soft:#FBE6E4;
+  /* Shop band: incubators, inverters and electronics sit on a deep "farm power" blue */
+  --shop:#13344C;--shop-ink:#EEF4F8;--shop-muted:#B7C9D6;--shop-line:rgba(238,244,248,.2);
+  --shop-card:#FFFFFF;--shop-card-ink:#16241B;--shop-card-muted:#55655A;--shop-card-line:#D3DDE5;--shop-art:#E4EDF3;--shop-icon:#2D6C93;
   --shadow:0 1px 2px rgba(22,36,27,.06),0 10px 28px rgba(22,36,27,.08);
   --shadow-sm:0 1px 3px rgba(22,36,27,.14);
   --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
@@ -64,6 +67,8 @@
     --shade:#B9C0B6;--head-bg:rgba(14,22,17,.9);
     --beak:#E8893A;--eye:#141414;--shine:#FFFFFF;
     --danger:#F0857C;--danger-soft:#3A1A18;
+    --shop:#0B1D2B;--shop-ink:#E6EEF4;--shop-muted:#9FB3C2;--shop-line:rgba(230,238,244,.16);
+    --shop-card:#122A3C;--shop-card-ink:#E6EEF4;--shop-card-muted:#A3B6C4;--shop-card-line:#22425A;--shop-art:#0F2333;--shop-icon:#7DB7DD;
     --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.3);--shadow-sm:0 1px 3px rgba(0,0,0,.45);
     color-scheme:dark;
   }
@@ -78,6 +83,8 @@
   --shade:#B9C0B6;--head-bg:rgba(14,22,17,.9);
   --beak:#E8893A;--eye:#141414;--shine:#FFFFFF;
   --danger:#F0857C;--danger-soft:#3A1A18;
+  --shop:#0B1D2B;--shop-ink:#E6EEF4;--shop-muted:#9FB3C2;--shop-line:rgba(230,238,244,.16);
+  --shop-card:#122A3C;--shop-card-ink:#E6EEF4;--shop-card-muted:#A3B6C4;--shop-card-line:#22425A;--shop-art:#0F2333;--shop-icon:#7DB7DD;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.3);--shadow-sm:0 1px 3px rgba(0,0,0,.45);
   color-scheme:dark;
 }
@@ -229,6 +236,38 @@ p{margin:0}
 .breed .add{width:100%}
 .breed .add.is-added{background:var(--yolk);color:var(--yolk-ink)}
 .na{font-size:.92rem;color:var(--muted);background:var(--sunk);border-radius:10px;padding:10px 12px}
+
+/* Shop: incubators, inverters and electronics on the blue band */
+.shop{background:radial-gradient(60% 80% at 88% 0%,rgba(242,181,27,.16),transparent 70%),var(--shop);color:var(--shop-ink)}
+.shop .eyebrow{color:var(--yolk)}
+.shop .sec-head p{color:var(--shop-muted)}
+.cat-seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.cat-seg button{font:inherit;font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;border:1.5px solid var(--shop-line);background:transparent;color:var(--shop-ink);cursor:pointer;line-height:1.2}
+.cat-seg button:hover{border-color:var(--shop-muted)}
+.cat-seg button[aria-pressed="true"]{background:var(--yolk);color:var(--yolk-ink);border-color:var(--yolk)}
+.grid-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:1079px){.grid-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.grid-products{grid-template-columns:minmax(0,1fr)}}
+.product{background:var(--shop-card);color:var(--shop-card-ink);border:1px solid var(--shop-card-line);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.product-art{position:relative;height:150px;display:grid;place-items:center;background:var(--shop-art);border-bottom:1px solid var(--shop-card-line);overflow:hidden}
+.product-art>svg{width:84px;height:84px;color:var(--shop-icon)}
+.product-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ptag{background:var(--shop-card);color:var(--shop-card-ink);border-color:var(--shop-card-line);z-index:1}
+.ptag::before{background:var(--shop-icon)}
+.soon-stamp{position:absolute;right:12px;bottom:12px;color:var(--beak);background:var(--shop-card);font-size:.8rem}
+.product-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.product h3{font-size:1.2rem;font-weight:700}
+.product-note{color:var(--shop-card-muted);font-size:.95rem;flex:1}
+.product .per{color:var(--shop-card-muted)}
+.product .stepper{background:var(--shop-art);border-color:var(--shop-card-line)}
+.product .stepper button{color:var(--shop-card-ink)}
+.product .stepper button:hover{background:var(--shop-card-line)}
+.product .stepper input{background:var(--shop-card);color:var(--shop-card-ink);border-color:var(--shop-card-line)}
+.product .na{background:var(--shop-art);color:var(--shop-card-muted)}
+.product .btn{width:100%}
+.product .add.is-added{background:var(--forest);color:var(--forest-ink)}
+.shop-note{margin-top:20px;color:var(--shop-muted);font-size:.95rem;max-width:70ch}
+.line>svg.p-ico{color:var(--forest)}
 
 /* Order */
 .order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cart form" "msg form";gap:20px;align-items:start}
@@ -460,6 +499,27 @@ p{margin:0}
     <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round"/>
     <path d="M8.8 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.4 1.9 2.5 2.5.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .6-.3 1.4-1 1.7-.7.3-1.6.4-3.4-.4-2-.9-3.6-2.8-4.1-4-.5-1.2-.3-2.2.3-3.1z" style="fill:currentColor"/>
   </symbol>
+  <symbol id="i-incubator" viewBox="0 0 64 64">
+    <rect x="6" y="14" width="52" height="38" rx="6" style="fill:none;stroke:currentColor;stroke-width:3"/>
+    <rect x="12" y="20" width="30" height="26" rx="3" style="fill:none;stroke:currentColor;stroke-width:2.5"/>
+    <ellipse cx="21" cy="34" rx="4.5" ry="6" style="fill:currentColor;opacity:.55"/>
+    <ellipse cx="33" cy="34" rx="4.5" ry="6" style="fill:currentColor;opacity:.55"/>
+    <circle cx="50" cy="25" r="3" style="fill:currentColor"/>
+    <rect x="47" y="33" width="6" height="10" rx="1.5" style="fill:currentColor;opacity:.55"/>
+    <path d="M14 52v4M50 52v4" style="fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round"/>
+  </symbol>
+  <symbol id="i-inverter" viewBox="0 0 64 64">
+    <rect x="8" y="12" width="48" height="40" rx="6" style="fill:none;stroke:currentColor;stroke-width:3"/>
+    <path d="M15 27c3-7 6-7 9 0s6 7 9 0" style="fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round"/>
+    <path d="M44 19l-5 9h6l-5 9" style="fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
+    <circle cx="18" cy="43" r="3" style="fill:currentColor"/>
+    <circle cx="28" cy="43" r="3" style="fill:currentColor;opacity:.55"/>
+    <path d="M38 43h10" style="fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round"/>
+  </symbol>
+  <symbol id="i-bolt" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="24" style="fill:none;stroke:currentColor;stroke-width:3"/>
+    <path d="M35 14 22 35h10l-3 15 13-21H32z" style="fill:currentColor"/>
+  </symbol>
   <symbol id="i-edit" viewBox="0 0 24 24">
     <path d="M4 20h4L19 9l-4-4L4 16z" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round"/>
     <path d="M13 7l4 4" style="fill:none;stroke:currentColor;stroke-width:2"/>
@@ -480,6 +540,7 @@ p{margin:0}
     </a>
     <nav class="nav" data-ta="navLabel" aria-label="Sections">
       <a href="#breeds" data-t="navBreeds">Breeds &amp; prices</a>
+      <a href="#shop" data-t="navShop">Shop</a>
       <a href="#delivery" data-t="navDelivery">Delivery</a>
       <a href="#order" data-t="navOrder">Order</a>
       <a href="#care" data-t="navCare">Chick care</a>
@@ -610,6 +671,19 @@ p{margin:0}
     </div>
   </section>
 
+  <section class="section shop" id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-t="shEyebrow">Farm equipment &amp; power</span>
+        <h2 data-t="shTitle">Incubators, inverters &amp; electronics</h2>
+        <p data-t="shLead">Hatch your own chicks and keep the power on.</p>
+      </div>
+      <div class="cat-seg" id="catSeg" role="group" data-ta="shFilter" aria-label="Filter by category"></div>
+      <div class="grid-products" id="productGrid"></div>
+      <p class="shop-note" data-t="shNote">Every order needs a 50% deposit after ordering. You pay the balance on delivery.</p>
+    </div>
+  </section>
+
   <section class="section tight" id="order">
     <div class="wrap">
       <div class="sec-head">
@@ -627,7 +701,8 @@ p{margin:0}
           </div>
           <ul class="lines" id="lines" hidden></ul>
           <dl class="totals">
-            <div><dt data-t="totN">Number of chicks</dt><dd id="totN">0</dd></div>
+            <div id="rowN"><dt data-t="totN">Number of chicks</dt><dd id="totN">0</dd></div>
+            <div id="rowItems" hidden><dt data-t="totItems">Products</dt><dd id="totItems">0</dd></div>
             <div><dt data-t="totTransport">Transport</dt><dd id="totTransport">—</dd></div>
             <div class="grand"><dt data-t="totSum">Chicks total</dt><dd id="totSum">KSh 0</dd></div>
             <div><dt data-t="totDeposit">50% deposit, pay after ordering</dt><dd id="totDeposit">KSh 0</dd></div>
@@ -821,7 +896,15 @@ const SHOP = {
   freeLocalFrom: 100,                // free delivery in Nyeri from this many chicks
   // Google Sheet with the price list, shared as "Anyone with the link: Viewer".
   // Leave empty to use catalog.json instead.
-  pricesSheet: "https://docs.google.com/spreadsheets/d/18XcG2J8AmAaPtLliUHf1D3vuyhc7CgWWMxdu5AlDlS8/edit?usp=sharing"
+  pricesSheet: "https://docs.google.com/spreadsheets/d/18XcG2J8AmAaPtLliUHf1D3vuyhc7CgWWMxdu5AlDlS8/edit?usp=sharing",
+  // Shop products come from a tab with this name in the same Google Sheet.
+  productsTab: "Products",
+  // Shop categories that always show; a category with no products yet shows as "Coming soon".
+  shopCategories: [
+    { key: "incubators", en: "Incubators", sw: "Viangulio vya mayai" },
+    { key: "inverters", en: "Inverters", sw: "Inverter" },
+    { key: "electronics", en: "Electronics", sw: "Vifaa vya umeme" }
+  ]
 };
 
 /* Chick colours the price editor offers: body, spots, wing. */
@@ -909,6 +992,19 @@ function setCatalog(cat) {
 }
 setCatalog(cleanCatalog({ updated: "2026-10-22", breeds: DEFAULT_BREEDS }));
 
+/* Shop products (incubators, inverters, electronics), read from the sheet's Products tab. */
+let PRODUCTS = [], PBY = {}, productsLoaded = false, shopCat = "all";
+const pdraft = {};
+const catKey = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function categoryOf(en, sw) {
+  const k = catKey(en);
+  const known = SHOP.shopCategories.find(c => c.key === k || catKey(c.en) === k || catKey(c.sw) === k);
+  return known || { key: k || "other", en: en || "Other", sw: sw || en || "Nyingine" };
+}
+const catName = c => c[lang] || c.en;
+const iconFor = s => /incub|kiangul|hatch|egg/.test(s) ? "i-incubator" : /invert|power|solar|batter|charge|umeme|generat/.test(s) ? "i-inverter" : "i-bolt";
+const productIcon = p => `<svg class="p-ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#${iconFor(p.cat.key + " " + p.name.en.toLowerCase())}"/></svg>`;
+
 const NYERI_TOWNS = {
   en: ["Nyeri Town", "Karatina", "Othaya", "Mukurwe-ini", "Naro Moru", "Chaka", "Kiganjo", "Mweiga", "Endarasha"],
   sw: ["Nyeri Mjini", "Karatina", "Othaya", "Mukurwe-ini", "Naro Moru", "Chaka", "Kiganjo", "Mweiga", "Endarasha"]
@@ -932,7 +1028,7 @@ const COUNTY_MENU = ["Nyeri", ...COUNTIES.filter(c => c !== "Nyeri")];
 const T = {
   en: {
     navLabel: "Sections", langLabel: "Language", brandSub: "Chicks, incubators & farm power · Nyeri",
-    navBreeds: "Breeds & prices", navDelivery: "Delivery", navOrder: "Order", navCare: "Chick care", navFaq: "Questions",
+    navBreeds: "Breeds & prices", navShop: "Shop", navDelivery: "Delivery", navOrder: "Order", navCare: "Chick care", navFaq: "Questions",
     heroTitleA: "Healthy chicks from one day old, for ", heroTitleEm: "Nyeri and all of Kenya", heroTitleB: ".",
     heroLead: "Improved kienyeji, Kuroiler, Sasso, layers, broilers and more. Collect from our farm in Nyeri, get same-day delivery within Nyeri County, or have them sent in ventilated chick boxes to any county.",
     heroCta1: "See breeds & prices", heroCta2: "Order on WhatsApp",
@@ -969,9 +1065,9 @@ const T = {
     notAtAge: "Not sold at this age. Available: {ages}.", seeAge: "See {age} price",
     ordEyebrow: "Order slip", ordTitle: "Your order",
     ordLead: "Check your chicks, tell us where they are going, then send the order on WhatsApp. We reply to confirm the date and transport.",
-    cartTitle: "Chicks", cartEmpty: "No chicks added yet. Pick a breed in the price list and tap Add to order.", cartBrowse: "Go to the price list",
+    cartTitle: "In your order", cartEmpty: "Nothing added yet. Pick chicks in the price list, or products in the shop, and tap Add to order.", cartBrowse: "Go to the price list",
     each: "each", remove: "Remove {breed}",
-    totN: "Number of chicks", totSum: "Chicks total", totTransport: "Transport",
+    totN: "Number of chicks", totSum: "Order total", totTransport: "Transport",
     totDeposit: "50% deposit, pay after ordering", totBalance: "Balance, pay on delivery",
     msgDeposit: "Deposit (50%): KSh {dep}, I will pay to M-Pesa Till {till}. Balance on delivery: KSh {bal}.",
     trPickup: "Free, you collect", trFree: "Free within Nyeri", trChoose: "Choose your county",
@@ -986,9 +1082,18 @@ const T = {
     copied: "Copied", copyFail: "Select the text and copy it", copy: "Copy",
     waNote: "WhatsApp opens with your order already written. Press send in WhatsApp to place it.",
     orCall: "Prefer to call or SMS?",
-    errFix: "Before sending:", errItems: "Add at least one breed to your order.", errName: "Enter your name.",
+    errFix: "Before sending:", errItems: "Add at least one item to your order.", errName: "Enter your name.",
     errPhone: "Enter a phone number we can call back, such as 07XX XXX XXX.", errCounty: "Choose the county we are sending the chicks to.",
-    msgEmpty: "Add chicks from the price list to see your order message here.",
+    msgEmpty: "Add chicks or products to see your order message here.",
+    msgHelloAll: "Hello {shop}, I would like to order:", msgTotalAll: "Order total: KSh {total}", obTextAll: "Your order · KSh {total}",
+    totItems: "Products", perItem: "per item", addedLiveP: "Added {n} × {item} to your order.",
+    shEyebrow: "Farm equipment & power", shTitle: "Incubators, inverters & electronics",
+    shLead: "Hatch your own chicks and keep the power on. Add products to the same order as your chicks and confirm it all with one M-Pesa deposit.",
+    shFilter: "Filter by category", shAll: "All", shSoon: "Coming soon",
+    shSoonNote: "Products and prices are on the way. Ask us on WhatsApp what is in stock now.",
+    shAsk: "Ask on WhatsApp", shAskPrice: "Price on request.",
+    shNote: "Every order, chicks or products, needs a 50% deposit after ordering. You pay the balance on delivery.",
+    waAskItem: "Hello {shop}, I would like to ask about: {item}.", waAskCat: "Hello {shop}, I would like to ask about {cat}.",
     msgHello: "Hello {shop}, I would like to order chicks:", msgTotal: "Chicks total: KSh {total} ({n} chicks)",
     msgPickup: "Collection: I will collect at the farm in Nyeri.", msgDeliver: "Deliver to: {place}",
     placeCounty: "{county} County",
@@ -1087,7 +1192,7 @@ const T = {
   },
   sw: {
     navLabel: "Sehemu", langLabel: "Lugha", brandSub: "Vifaranga, viangulio na umeme wa shamba · Nyeri",
-    navBreeds: "Aina na bei", navDelivery: "Usafirishaji", navOrder: "Agiza", navCare: "Utunzaji", navFaq: "Maswali",
+    navBreeds: "Aina na bei", navShop: "Duka", navDelivery: "Usafirishaji", navOrder: "Agiza", navCare: "Utunzaji", navFaq: "Maswali",
     heroTitleA: "Vifaranga wenye afya kuanzia siku moja, kwa ", heroTitleEm: "Nyeri na Kenya nzima", heroTitleB: ".",
     heroLead: "Kienyeji walioboreshwa, Kuroiler, Sasso, kuku wa mayai, kuku wa nyama na wengine. Chukua shambani kwetu Nyeri, uletewe siku hiyo hiyo ndani ya Kaunti ya Nyeri, au tukutumie kwa masanduku yenye matundu ya hewa hadi kaunti yoyote.",
     heroCta1: "Tazama aina na bei", heroCta2: "Agiza kwa WhatsApp",
@@ -1124,9 +1229,9 @@ const T = {
     notAtAge: "Hawauzwi kwa umri huu. Wanapatikana: {ages}.", seeAge: "Tazama bei ya {age}",
     ordEyebrow: "Fomu ya oda", ordTitle: "Oda yako",
     ordLead: "Hakiki vifaranga wako, tuambie wanakwenda wapi, kisha tuma oda kwa WhatsApp. Tutakujibu kuthibitisha tarehe na usafiri.",
-    cartTitle: "Vifaranga", cartEmpty: "Bado hujaongeza vifaranga. Chagua aina kwenye orodha ya bei kisha bonyeza Ongeza kwenye oda.", cartBrowse: "Nenda kwenye orodha ya bei",
+    cartTitle: "Kwenye oda yako", cartEmpty: "Bado hujaongeza chochote. Chagua vifaranga kwenye orodha ya bei, au bidhaa dukani, kisha bonyeza Ongeza kwenye oda.", cartBrowse: "Nenda kwenye orodha ya bei",
     each: "kila mmoja", remove: "Ondoa {breed}",
-    totN: "Idadi ya vifaranga", totSum: "Jumla ya vifaranga", totTransport: "Usafiri",
+    totN: "Idadi ya vifaranga", totSum: "Jumla ya oda", totTransport: "Usafiri",
     totDeposit: "Amana ya 50%, lipa baada ya kuagiza", totBalance: "Salio, lipa ukipokea",
     msgDeposit: "Amana (50%): KSh {dep}, nitalipa kwa M-Pesa Till {till}. Salio nikipokea: KSh {bal}.",
     trPickup: "Bure, unachukua mwenyewe", trFree: "Bure ndani ya Nyeri", trChoose: "Chagua kaunti yako",
@@ -1141,9 +1246,18 @@ const T = {
     copied: "Imenakiliwa", copyFail: "Chagua maandishi kisha unakili", copy: "Nakili",
     waNote: "WhatsApp itafunguka na oda yako ikiwa imeshaandikwa. Bonyeza tuma ndani ya WhatsApp ili kuagiza.",
     orCall: "Ungependa kupiga simu au kutuma SMS?",
-    errFix: "Kabla ya kutuma:", errItems: "Ongeza angalau aina moja ya vifaranga kwenye oda.", errName: "Andika jina lako.",
+    errFix: "Kabla ya kutuma:", errItems: "Ongeza angalau kitu kimoja kwenye oda.", errName: "Andika jina lako.",
     errPhone: "Andika nambari ya simu tunayoweza kukupigia, mfano 07XX XXX XXX.", errCounty: "Chagua kaunti tunayotuma vifaranga.",
-    msgEmpty: "Ongeza vifaranga kutoka kwenye orodha ya bei uone ujumbe wa oda yako hapa.",
+    msgEmpty: "Ongeza vifaranga au bidhaa uone ujumbe wa oda yako hapa.",
+    msgHelloAll: "Habari {shop}, ningependa kuagiza:", msgTotalAll: "Jumla ya oda: KSh {total}", obTextAll: "Oda yako · KSh {total}",
+    totItems: "Bidhaa", perItem: "kwa kimoja", addedLiveP: "Umeongeza {n} × {item} kwenye oda yako.",
+    shEyebrow: "Vifaa vya shamba na umeme", shTitle: "Viangulio, inverter na vifaa vya umeme",
+    shLead: "Angua vifaranga wako mwenyewe na usikose umeme. Ongeza bidhaa kwenye oda moja na vifaranga, uthibitishe yote kwa amana moja ya M-Pesa.",
+    shFilter: "Chuja kwa aina", shAll: "Zote", shSoon: "Zinakuja karibuni",
+    shSoonNote: "Bidhaa na bei zinakuja. Tuulize kwa WhatsApp kilichopo sasa.",
+    shAsk: "Uliza kwa WhatsApp", shAskPrice: "Uliza bei.",
+    shNote: "Kila oda, ya vifaranga au bidhaa, inahitaji amana ya 50% baada ya kuagiza. Salio unalipa ukipokea.",
+    waAskItem: "Habari {shop}, ningependa kuuliza kuhusu: {item}.", waAskCat: "Habari {shop}, ningependa kuuliza kuhusu {cat}.",
     msgHello: "Habari {shop}, ningependa kuagiza vifaranga:", msgTotal: "Jumla: KSh {total} (vifaranga {n})",
     msgPickup: "Kuchukua: Nitachukua shambani Nyeri.", msgDeliver: "Wapelekwe: {place}",
     placeCounty: "Kaunti ya {county}",
@@ -1279,7 +1393,9 @@ let lang = (() => {
 let age = "d1";
 let checkCounty = "Nyeri";
 const draft = {};
-const validLine = l => l && BY_ID[l.id] && AGES.includes(l.age) && BY_ID[l.id].prices[l.age] != null && Number.isInteger(l.qty) && l.qty > 0;
+const validLine = l => l && Number.isInteger(l.qty) && l.qty > 0 && (l.pid
+  ? (!productsLoaded || (PBY[l.pid] && PBY[l.pid].price != null))
+  : (BY_ID[l.id] && AGES.includes(l.age) && BY_ID[l.id].prices[l.age] != null));
 let cart = (store.get("mlima.cart", []) || []).filter(validLine);
 const form = Object.assign({ method: "pickup", county: "", town: "", name: "", phone: "", date: "", notes: "" }, store.get("mlima.form", {}) || {});
 if (form.method !== "pickup" && form.method !== "deliver") form.method = "pickup";
@@ -1287,10 +1403,25 @@ if (form.county && !COUNTIES.includes(form.county)) form.county = "";
 
 const saveCart = () => store.set("mlima.cart", cart);
 const saveForm = () => store.set("mlima.form", form);
+/* What one order line shows: chick lines by breed and age, product lines by product. null = not shown yet. */
+function lineInfo(l) {
+  if (l.pid) {
+    const p = PBY[l.pid];
+    return p && p.price != null ? { name: nm(p), price: p.price, sub: catName(p.cat), art: productIcon(p), chick: false } : null;
+  }
+  const b = BY_ID[l.id];
+  return b ? { name: nm(b), price: b.prices[l.age], sub: T[lang].ages[l.age], art: chickSvg(b), chick: true } : null;
+}
+const hasLines = () => cart.some(lineInfo);
 const totals = () => {
-  let n = 0, sum = 0;
-  cart.forEach(l => { n += l.qty; sum += l.qty * BY_ID[l.id].prices[l.age]; });
-  return { n, sum };
+  let n = 0, items = 0, sum = 0;
+  cart.forEach(l => {
+    const x = lineInfo(l);
+    if (!x) return;
+    sum += l.qty * x.price;
+    if (x.chick) n += l.qty; else items += l.qty;
+  });
+  return { n, items, sum };
 };
 const isLocal = () => form.method === "pickup" || zoneOf(form.county) === "A" || !form.county;
 const minOrder = () => (isLocal() ? SHOP.minLocal : SHOP.minCountry);
@@ -1355,17 +1486,74 @@ function renderBreeds() {
   }).join("");
 }
 
+function shopCats() {
+  const cats = SHOP.shopCategories.slice();
+  PRODUCTS.forEach(p => { if (p.show && !cats.some(c => c.key === p.cat.key)) cats.push(p.cat); });
+  return cats;
+}
+function productCard(p) {
+  const name = nm(p), note = p.note[lang] || p.note.en;
+  const img = p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy">` : "";
+  const buy = p.price != null
+    ? `<div class="buy-row">
+          <div><span class="price">KSh ${money(p.price)}</span><span class="per">${esc(t("perItem"))}</span></div>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="${esc(t("qty", { breed: name }))} −1">&minus;</button>
+            <input type="number" inputmode="numeric" min="1" step="1" id="pqty-${p.id}" value="${pdraft[p.id] || 1}" aria-label="${esc(t("qty", { breed: name }))}">
+            <button type="button" data-step="1" aria-label="${esc(t("qty", { breed: name }))} +1">+</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-yolk add">${esc(t("add"))}</button>`
+    : `<p class="na">${esc(t("shAskPrice"))}</p>
+        <a class="btn btn-forest" href="${esc(waLink(t("waAskItem", { item: name })))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>${esc(t("shAsk"))}</span></a>`;
+  return `<article class="product" data-pid="${p.id}">
+      <div class="product-art">${productIcon(p)}${img}<span class="tag ptag">${esc(catName(p.cat))}</span></div>
+      <div class="product-body">
+        <h3>${esc(name)}</h3>
+        ${note ? `<p class="product-note">${esc(note)}</p>` : ""}
+        ${buy}
+      </div>
+    </article>`;
+}
+function soonCard(c) {
+  const name = catName(c);
+  return `<article class="product is-soon">
+      <div class="product-art"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#${iconFor(c.key)}"/></svg><span class="stamp soon-stamp">${esc(t("shSoon"))}</span></div>
+      <div class="product-body">
+        <h3>${esc(name)}</h3>
+        <p class="product-note">${esc(t("shSoonNote"))}</p>
+        <a class="btn btn-forest" href="${esc(waLink(t("waAskCat", { cat: name })))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>${esc(t("shAsk"))}</span></a>
+      </div>
+    </article>`;
+}
+function renderShop() {
+  const cats = shopCats();
+  if (shopCat !== "all" && !cats.some(c => c.key === shopCat)) shopCat = "all";
+  $("#catSeg").innerHTML = [{ key: "all" }, ...cats].map(c =>
+    `<button type="button" data-cat="${esc(c.key)}" aria-pressed="${c.key === shopCat}">${esc(c.key === "all" ? t("shAll") : catName(c))}</button>`).join("");
+  const vis = PRODUCTS.filter(p => p.show);
+  $("#productGrid").innerHTML = cats.filter(c => shopCat === "all" || c.key === shopCat).map(c => {
+    const items = vis.filter(p => p.cat.key === c.key);
+    return items.length ? items.map(productCard).join("") : soonCard(c);
+  }).join("");
+  // A photo that fails to load is hidden, so the drawn icon underneath shows instead.
+  $$("#productGrid img").forEach(im => im.addEventListener("error", () => { im.hidden = true; }, { once: true }));
+}
+
 function renderCart() {
   const ul = $("#lines");
-  $("#cartEmpty").hidden = cart.length > 0;
-  ul.hidden = cart.length === 0;
+  const any = hasLines();
+  $("#cartEmpty").hidden = any;
+  ul.hidden = !any;
   ul.innerHTML = cart.map((l, i) => {
-    const b = BY_ID[l.id], p = b.prices[l.age], name = nm(b);
+    const x = lineInfo(l);
+    if (!x) return "";
+    const p = x.price, name = x.name;
     return `<li class="line" data-i="${i}">
-      ${chickSvg(b)}
-      <div class="line-main"><strong>${esc(name)}</strong><span>${esc(T[lang].ages[l.age])} · KSh ${money(p)} ${esc(t("each"))}</span></div>
+      ${x.art}
+      <div class="line-main"><strong>${esc(name)}</strong><span>${esc(x.sub)} · KSh ${money(p)} ${esc(t("each"))}</span></div>
       <div class="line-end">
-        <input type="number" class="line-qty" id="line-${l.id}-${l.age}" min="1" step="1" inputmode="numeric" value="${l.qty}" aria-label="${esc(t("qty", { breed: name }))}">
+        <input type="number" class="line-qty" id="line-${l.pid || l.id}-${l.age || "p"}" min="1" step="1" inputmode="numeric" value="${l.qty}" aria-label="${esc(t("qty", { breed: name }))}">
         <span class="line-sub">KSh ${money(p * l.qty)}</span>
       </div>
       <button type="button" class="line-remove" aria-label="${esc(t("remove", { breed: name }))}">&times;</button>
@@ -1391,14 +1579,17 @@ function formatDate(v) {
 }
 
 function buildMessage() {
-  if (!cart.length) return t("msgEmpty");
-  const { n, sum } = totals();
-  const L = [t("msgHello")];
+  if (!hasLines()) return t("msgEmpty");
+  const { n, items, sum } = totals();
+  const L = [t(items ? "msgHelloAll" : "msgHello")];
   cart.forEach(l => {
-    const b = BY_ID[l.id], p = b.prices[l.age];
-    L.push(`• ${nm(b)} (${T[lang].ages[l.age]}) × ${l.qty} @ KSh ${money(p)} = KSh ${money(p * l.qty)}`);
+    const x = lineInfo(l);
+    if (!x) return;
+    L.push(x.chick
+      ? `• ${x.name} (${x.sub}) × ${l.qty} @ KSh ${money(x.price)} = KSh ${money(x.price * l.qty)}`
+      : `• ${x.name} × ${l.qty} @ KSh ${money(x.price)} = KSh ${money(x.price * l.qty)}`);
   });
-  L.push(t("msgTotal", { total: money(sum), n: money(n) }));
+  L.push(items ? t("msgTotalAll", { total: money(sum) }) : t("msgTotal", { total: money(sum), n: money(n) }));
   const dep = depositOf(sum);
   L.push(t("msgDeposit", { dep: money(dep), bal: money(sum - dep) }));
   L.push("");
@@ -1421,8 +1612,11 @@ function buildMessage() {
 const depositOf = sum => Math.ceil(sum / 2);
 
 function renderSummary() {
-  const { n, sum } = totals();
+  const { n, items, sum } = totals();
   $("#totN").textContent = money(n);
+  $("#rowN").hidden = n === 0 && items > 0;
+  $("#rowItems").hidden = items === 0;
+  $("#totItems").textContent = money(items);
   $("#totSum").textContent = "KSh " + money(sum);
   $("#totDeposit").textContent = "KSh " + money(depositOf(sum));
   $("#totBalance").textContent = "KSh " + money(sum - depositOf(sum));
@@ -1444,14 +1638,14 @@ function renderSummary() {
 
   const msg = buildMessage();
   $("#msgPreview").textContent = msg;
-  $("#sendWa").href = waLink(cart.length ? msg : t("waHello"));
+  $("#sendWa").href = waLink(hasLines() ? msg : t("waHello"));
   renderOrderBar();
 }
 
 function renderOrderBar() {
-  const { n, sum } = totals();
-  $("#obText").textContent = t("obText", { n: money(n), total: money(sum) });
-  $("#orderbar").hidden = !(n > 0 && !orderInView && !ed);
+  const { n, items, sum } = totals();
+  $("#obText").textContent = items ? t("obTextAll", { total: money(sum) }) : t("obText", { n: money(n), total: money(sum) });
+  $("#orderbar").hidden = !((n > 0 || items > 0) && !orderInView && !ed);
 }
 
 function renderCountyMenus() {
@@ -1542,6 +1736,7 @@ function renderAll() {
   renderMarkets();
   renderAges();
   renderBreeds();
+  renderShop();
   renderCountyMenus();
   renderCart();
   renderZones();
@@ -1563,8 +1758,8 @@ function clearErrors() {
 function validate() {
   const errs = [];
   const { n } = totals();
-  if (!cart.length) errs.push([t("errItems"), null]);
-  else if (n < minOrder()) errs.push([t(isLocal() ? "warnMinLocal" : "warnMinCountry", { min: minOrder(), more: minOrder() - n }), null]);
+  if (!hasLines()) errs.push([t("errItems"), null]);
+  else if (n > 0 && n < minOrder()) errs.push([t(isLocal() ? "warnMinLocal" : "warnMinCountry", { min: minOrder(), more: minOrder() - n }), null]);
   if (form.method === "deliver" && !form.county) errs.push([t("errCounty"), "#f-county"]);
   if (!form.name.trim()) errs.push([t("errName"), "#f-name"]);
   const digits = form.phone.replace(/\D/g, "");
@@ -1616,12 +1811,49 @@ $("#breedGrid").addEventListener("input", e => {
   if (v > 0) draft[card.dataset.id] = v;
 });
 
+$("#catSeg").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]");
+  if (!b) return;
+  shopCat = b.dataset.cat;
+  renderShop();
+});
+$("#productGrid").addEventListener("click", e => {
+  const card = e.target.closest(".product[data-pid]");
+  if (!card) return;
+  const id = card.dataset.pid, input = card.querySelector("input");
+  const step = e.target.closest("[data-step]");
+  if (step && input) {
+    const v = Math.max(1, (parseInt(input.value, 10) || 0) + parseInt(step.dataset.step, 10));
+    input.value = v; pdraft[id] = v;
+    return;
+  }
+  const add = e.target.closest(".add");
+  if (add && input && PBY[id]) {
+    const q = parseInt(input.value, 10);
+    if (!(q > 0)) { input.focus(); return; }
+    const ex = cart.find(l => l.pid === id);
+    if (ex) ex.qty += q; else cart.push({ pid: id, qty: q });
+    saveCart(); renderCart(); renderSummary(); clearErrors();
+    add.classList.add("is-added");
+    add.textContent = t("added") + " ✓";
+    clearTimeout(add._t);
+    add._t = setTimeout(() => { add.classList.remove("is-added"); add.textContent = t("add"); }, 1500);
+    announce(t("addedLiveP", { n: q, item: nm(PBY[id]) }));
+  }
+});
+$("#productGrid").addEventListener("input", e => {
+  const card = e.target.closest(".product[data-pid]");
+  if (!card || !e.target.matches("input")) return;
+  const v = parseInt(e.target.value, 10);
+  if (v > 0) pdraft[card.dataset.pid] = v;
+});
+
 $("#lines").addEventListener("input", e => {
   if (!e.target.matches(".line-qty")) return;
   const li = e.target.closest(".line"), l = cart[+li.dataset.i], v = parseInt(e.target.value, 10);
   if (!l || !(v > 0)) return;
   l.qty = v;
-  li.querySelector(".line-sub").textContent = "KSh " + money(v * BY_ID[l.id].prices[l.age]);
+  li.querySelector(".line-sub").textContent = "KSh " + money(v * lineInfo(l).price);
   saveCart(); renderSummary();
 });
 $("#lines").addEventListener("change", e => {
@@ -1832,6 +2064,67 @@ function fetchCatalog() {
     .then(text => catalogFromSheet(text) || Promise.reject(new Error("sheet unreadable")))
     .catch(fromJson);
 }
+/* Read the shop's Products tab. Columns are found by their headings, in English or Kiswahili. */
+function productsFromSheet(text) {
+  const rows = parseCSV(text);
+  if (!rows.length) return null;
+  const cols = {};
+  rows[0].forEach((h, i) => {
+    const k = h.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (!k) return;
+    const sw = /kiswahili|swahili/.test(k);
+    let f = null;
+    if (/description|maelezo|note/.test(k)) f = sw ? "note.sw" : "note.en";
+    else if (/categor|kundi/.test(k)) f = sw ? "cat.sw" : "cat.en";
+    else if (/price|bei/.test(k)) f = "price";
+    else if (/show|onyesha/.test(k)) f = "show";
+    else if (/photo|picha|image/.test(k)) f = "photo";
+    else if (/product|item|name|jina|bidhaa/.test(k)) f = sw ? "name.sw" : "name.en";
+    if (f && cols[f] == null) cols[f] = i;
+  });
+  if (cols["name.en"] == null || cols.price == null) return null;
+  const cell = (r, f) => (cols[f] == null ? "" : String(r[cols[f]] || "").trim());
+  const used = new Set();
+  return rows.slice(1).map(r => {
+    const en = cell(r, "name.en").slice(0, 80);
+    if (!en) return null;
+    let id = "p-" + (catKey(en) || "item");
+    while (used.has(id)) id += "-2";
+    used.add(id);
+    const m = cell(r, "price").replace(/,/g, "").match(/\d+(\.\d+)?/);
+    const price = m ? Math.round(parseFloat(m[0])) : null;
+    const ph = cell(r, "photo");
+    const photo = /^https:\/\/\S+$/i.test(ph) ? ph : /^[\w .()-]+\.(jpe?g|png|webp|gif)$/i.test(ph) ? "images/" + encodeURIComponent(ph) : "";
+    return {
+      id, price: price > 0 ? price : null,
+      show: !/^(no|n|hapana|false|0|hide|ficha)$/i.test(cell(r, "show")),
+      cat: categoryOf(cell(r, "cat.en"), cell(r, "cat.sw")),
+      name: { en, sw: cell(r, "name.sw").slice(0, 80) },
+      note: { en: cell(r, "note.en").slice(0, 300), sw: cell(r, "note.sw").slice(0, 300) },
+      photo
+    };
+  }).filter(Boolean);
+}
+function productsCsvUrl(link) {
+  const m = (link || "").match(/\/spreadsheets\/d\/([\w-]{20,})/);
+  return m ? "https://docs.google.com/spreadsheets/d/" + m[1] + "/gviz/tq?tqx=out:csv&headers=1&sheet=" + encodeURIComponent(SHOP.productsTab) : "";
+}
+function loadProducts() {
+  const url = productsCsvUrl(SHOP.pricesSheet);
+  if (!url) return;
+  fetch(url, { cache: "no-store" })
+    .then(r => (r.ok ? r.text() : Promise.reject(new Error("products " + r.status))))
+    .then(text => {
+      PRODUCTS = productsFromSheet(text) || [];
+      PBY = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+      productsLoaded = true;
+      cart = cart.filter(validLine);
+      saveCart();
+      renderShop(); renderCart(); renderSummary();
+    })
+    .catch(() => { /* no Products tab yet, or offline: the shop shows "Coming soon" */ });
+}
+
 function loadCatalog() {
   const grid = $("#breedGrid");
   grid.setAttribute("aria-busy", "true");
@@ -2068,6 +2361,7 @@ renderAll();
 fillForm();
 renderSummary();
 initOwnerTools(loadCatalog());
+loadProducts();
 })();
 </script>
 </body>
