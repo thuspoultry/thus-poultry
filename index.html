@@ -269,6 +269,13 @@ p{margin:0}
 .shop-note{margin-top:20px;color:var(--shop-muted);font-size:.95rem;max-width:70ch}
 .line>svg.p-ico{color:var(--forest)}
 
+/* Grown chickens */
+.grown{background:radial-gradient(70% 90% at 10% 0%,rgba(242,181,27,.14),transparent 70%),var(--box-soft)}
+.grown .breed-art{background:radial-gradient(circle,rgba(31,81,54,.10) 0 3px,transparent 3.5px) 0 0/18px 18px,var(--forest-soft)}
+.grown-soon{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.grown-soon svg.hen{width:78px;height:78px;flex:none}
+.grown-soon p{flex:1 1 240px;margin:0;color:var(--muted)}
+
 /* Order */
 .order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cart form" "msg form";gap:20px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;min-width:0}
@@ -495,6 +502,19 @@ p{margin:0}
     <circle cx="18.2" cy="21" r="2.2" style="fill:var(--eye)"/>
     <circle cx="18.9" cy="20.2" r=".75" style="fill:var(--shine)"/>
   </symbol>
+  <symbol id="hen" viewBox="0 0 64 64">
+    <path d="M29 50v9m0 0-3 2.5m3-2.5 3 2.5M37 50v9m0 0-3 2.5m3-2.5 3 2.5" style="fill:none;stroke:var(--beak);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/>
+    <path d="M44 36c3-11 10-19 16-19-1 9-4 19-11 25z" style="fill:var(--c3)"/>
+    <ellipse cx="35" cy="40" rx="17" ry="13" style="fill:var(--c1)"/>
+    <path d="M17 41c-4-8-4-19 1-24 5-5 13-3 14 3 1 7-3 11-2 17z" style="fill:var(--c1)"/>
+    <path d="M16 12c-1-4 2-6 4-3 0-4 4-5 5-1 2-3 6-1 4 3z" style="fill:#D6372B"/>
+    <path d="M14 22c-1.5 3-.5 6.5 1.8 6.5s2.2-3.5.7-6.5z" style="fill:#D6372B"/>
+    <path d="M14.2 16.5 8.5 19l5.7 2.4z" style="fill:var(--beak)"/>
+    <g style="fill:var(--c2)"><circle cx="40" cy="32" r="2.4"/><circle cx="47" cy="42" r="2.2"/><circle cx="32" cy="48" r="2"/><circle cx="24" cy="30" r="1.8"/></g>
+    <path d="M29 39c6-6 17-5 21 2-5 7-16 8-21-2z" style="fill:var(--c3)"/>
+    <circle cx="19" cy="16.5" r="1.9" style="fill:var(--eye)"/>
+    <circle cx="19.6" cy="15.8" r=".65" style="fill:var(--shine)"/>
+  </symbol>
   <symbol id="i-wa" viewBox="0 0 24 24">
     <path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round"/>
     <path d="M8.8 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.4 1.9 2.5 2.5.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .6-.3 1.4-1 1.7-.7.3-1.6.4-3.4-.4-2-.9-3.6-2.8-4.1-4-.5-1.2-.3-2.2.3-3.1z" style="fill:currentColor"/>
@@ -540,6 +560,7 @@ p{margin:0}
     </a>
     <nav class="nav" data-ta="navLabel" aria-label="Sections">
       <a href="#breeds" data-t="navBreeds">Breeds &amp; prices</a>
+      <a href="#grown" data-t="navGrown">Grown chickens</a>
       <a href="#shop" data-t="navShop">Shop</a>
       <a href="#delivery" data-t="navDelivery">Delivery</a>
       <a href="#order" data-t="navOrder">Order</a>
@@ -671,6 +692,23 @@ p{margin:0}
     </div>
   </section>
 
+  <section class="section grown" id="grown">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-t="grEyebrow">Ready birds</span>
+        <h2 data-t="grTitle">Grown chickens</h2>
+        <p data-t="grLead">Birds of 2 months, and fully grown birds of 3 months and above.</p>
+      </div>
+      <div class="toolbar" id="grownBar">
+        <div>
+          <span class="toolbar-label" id="grownLabel" data-t="grownLabel">Age of birds</span>
+          <div class="seg" id="grownSeg" role="radiogroup" aria-labelledby="grownLabel"></div>
+        </div>
+      </div>
+      <div class="grid-breeds" id="grownGrid"></div>
+    </div>
+  </section>
+
   <section class="section shop" id="shop">
     <div class="wrap">
       <div class="sec-head">
@@ -702,6 +740,7 @@ p{margin:0}
           <ul class="lines" id="lines" hidden></ul>
           <dl class="totals">
             <div id="rowN"><dt data-t="totN">Number of chicks</dt><dd id="totN">0</dd></div>
+            <div id="rowGrown" hidden><dt data-t="totGrown">Grown chickens</dt><dd id="totGrown">0</dd></div>
             <div id="rowItems" hidden><dt data-t="totItems">Products</dt><dd id="totItems">0</dd></div>
             <div><dt data-t="totTransport">Transport</dt><dd id="totTransport">—</dd></div>
             <div class="grand"><dt data-t="totSum">Chicks total</dt><dd id="totSum">KSh 0</dd></div>
@@ -892,7 +931,7 @@ const SHOP = {
   location: { en: "Near Nyeri Town, Nyeri County", sw: "Karibu na Nyeri Mjini, Kaunti ya Nyeri" },
   mapsQuery: "Nyeri, Kenya",
   minLocal: 10,                      // smallest order within Nyeri
-  minCountry: 50,                    // smallest order sent outside Nyeri
+  minCountry: 10,                    // smallest order sent outside Nyeri
   freeLocalFrom: 100,                // free delivery in Nyeri from this many chicks
   // Google Sheet with the price list, shared as "Anyone with the link: Viewer".
   // Leave empty to use catalog.json instead.
@@ -922,7 +961,9 @@ const TAGS = ["dual", "eggs", "meat"];
 
 /* Starting price list in KSh per chick, by age (null = not sold at that age).
    The live list is catalog.json, which the owner edits from the page. */
-const AGES = ["d1", "w1", "w2", "w3", "m1"];
+const CHICK_AGES = ["d1", "w1", "w2", "w3", "m1"], GROWN_AGES = ["m2", "m3"];
+const AGES = CHICK_AGES.concat(GROWN_AGES);
+const isGrown = a => GROWN_AGES.includes(a);
 const DEFAULT_BREEDS = [
   { id: "kienyeji", tag: "dual", color: "speckled", prices: { d1: 110, w1: 150, w2: 180, w3: 220, m1: 260 },
     name: { en: "Improved Kienyeji", sw: "Kienyeji Walioboreshwa" },
@@ -1028,7 +1069,13 @@ const COUNTY_MENU = ["Nyeri", ...COUNTIES.filter(c => c !== "Nyeri")];
 const T = {
   en: {
     navLabel: "Sections", langLabel: "Language", brandSub: "Chicks, incubators & farm power · Nyeri",
-    navBreeds: "Breeds & prices", navShop: "Shop", navDelivery: "Delivery", navOrder: "Order", navCare: "Chick care", navFaq: "Questions",
+    navBreeds: "Breeds & prices", navShop: "Shop", navGrown: "Grown chickens",
+    grEyebrow: "Ready birds", grTitle: "Grown chickens",
+    grLead: "Birds of 2 months, and fully grown birds of 3 months and above. Prices are per bird, and there is no minimum order.",
+    grownLabel: "Age of birds", perBird: "per bird", totGrown: "Grown chickens", fewerOne: "1 fewer", moreOne: "1 more",
+    grSoon: "Grown chickens are coming soon. Ask us on WhatsApp which birds are ready today.", grAsk: "Ask on WhatsApp",
+    waAskGrown: "Hello {shop}, I would like to ask about grown chickens (2 months and 3 months+).",
+    addedLiveG: "Added {n} {breed} ({age}) to your order.", navDelivery: "Delivery", navOrder: "Order", navCare: "Chick care", navFaq: "Questions",
     heroTitleA: "Healthy chicks from one day old, for ", heroTitleEm: "Nyeri and all of Kenya", heroTitleB: ".",
     heroLead: "Improved kienyeji, Kuroiler, Sasso, layers, broilers and more. Collect from our farm in Nyeri, get same-day delivery within Nyeri County, or have them sent in ventilated chick boxes to any county.",
     heroCta1: "See breeds & prices", heroCta2: "Order on WhatsApp",
@@ -1052,13 +1099,13 @@ const T = {
       "Most towns receive them the same evening or the next morning. Far counties within 48 hours.",
       "We send you the parcel number and bus details as soon as the box leaves.",
       "Pay by M-Pesa before dispatch. The parcel fee is paid to the bus or courier.",
-      "Smallest order: 50 chicks, so the box stays warm."
+      "Smallest order: 10 chicks."
     ],
     countryLink: "Check delivery to your county",
     brEyebrow: "Price list", brTitle: "Breeds & prices",
     brLead: "Prices are per chick. Pick the age you want, set the number, and add the chicks to your order.",
     asOf: "Prices updated {date}", ageLabel: "Age of chicks",
-    ages: { d1: "Day-old", w1: "1 week", w2: "2 weeks", w3: "3 weeks", m1: "1 month" },
+    ages: { d1: "Day-old", w1: "1 week", w2: "2 weeks", w3: "3 weeks", m1: "1 month", m2: "2 months", m3: "3 months+" },
     tags: { eggs: "Eggs", meat: "Meat", dual: "Eggs & meat" },
     perChick: "per chick", qty: "Number of {breed}", fewer: "10 fewer", more: "10 more",
     add: "Add to order", added: "Added", addedLive: "Added {n} {breed} ({age}) to your order.",
@@ -1155,7 +1202,7 @@ const T = {
     vacFoot: "Broilers are usually sold before the later vaccines are due.",
     fqEyebrow: "Questions", fqTitle: "Questions buyers ask",
     faq: [
-      { q: "What is the smallest order?", a: "Within Nyeri County, 10 chicks. For other counties, 50 chicks, so the box keeps enough warmth on the road." },
+      { q: "What is the smallest order?", a: "10 chicks, both within Nyeri County and for other counties. Grown chickens have no minimum." },
       { q: "Is it safe to send day-old chicks far?", a: "Yes. For the first two to three days a chick lives on the egg yolk it absorbed before hatching, so it can travel without food or water. We pack them in ventilated boxes and put them on the first bus out." },
       { q: "What if some chicks die on the way?", a: "Send us a photo on the day you collect the box. We add the same number of chicks to your next order at no cost." },
       { q: "Are the chicks vaccinated?", a: "Day-old chicks are vaccinated against Marek's disease at the hatchery. Older chicks have had the vaccines due for their age, and we give you the record." },
@@ -1192,7 +1239,13 @@ const T = {
   },
   sw: {
     navLabel: "Sehemu", langLabel: "Lugha", brandSub: "Vifaranga, viangulio na umeme wa shamba · Nyeri",
-    navBreeds: "Aina na bei", navShop: "Duka", navDelivery: "Usafirishaji", navOrder: "Agiza", navCare: "Utunzaji", navFaq: "Maswali",
+    navBreeds: "Aina na bei", navShop: "Duka", navGrown: "Kuku wakubwa",
+    grEyebrow: "Kuku walio tayari", grTitle: "Kuku wakubwa",
+    grLead: "Kuku wa miezi 2, na kuku waliokomaa wa miezi 3 na zaidi. Bei ni kwa kila kuku, na hakuna kiwango cha chini cha oda.",
+    grownLabel: "Umri wa kuku", perBird: "kwa kuku", totGrown: "Kuku wakubwa", fewerOne: "Punguza 1", moreOne: "Ongeza 1",
+    grSoon: "Kuku wakubwa wanakuja hivi karibuni. Tuulize WhatsApp kuku gani wako tayari leo.", grAsk: "Uliza WhatsApp",
+    waAskGrown: "Habari {shop}, ningependa kuuliza kuhusu kuku wakubwa (miezi 2 na miezi 3+).",
+    addedLiveG: "Umeongeza kuku {n} wa {breed} ({age}) kwenye oda yako.", navDelivery: "Usafirishaji", navOrder: "Agiza", navCare: "Utunzaji", navFaq: "Maswali",
     heroTitleA: "Vifaranga wenye afya kuanzia siku moja, kwa ", heroTitleEm: "Nyeri na Kenya nzima", heroTitleB: ".",
     heroLead: "Kienyeji walioboreshwa, Kuroiler, Sasso, kuku wa mayai, kuku wa nyama na wengine. Chukua shambani kwetu Nyeri, uletewe siku hiyo hiyo ndani ya Kaunti ya Nyeri, au tukutumie kwa masanduku yenye matundu ya hewa hadi kaunti yoyote.",
     heroCta1: "Tazama aina na bei", heroCta2: "Agiza kwa WhatsApp",
@@ -1216,13 +1269,13 @@ const T = {
       "Miji mingi huwapokea jioni hiyo au asubuhi inayofuata. Kaunti za mbali ndani ya saa 48.",
       "Tunakutumia nambari ya kifurushi na maelezo ya basi mara sanduku linapoondoka.",
       "Lipa kwa M-Pesa kabla ya kutuma. Nauli ya kifurushi hulipwa kwa basi au kampuni ya usafirishaji.",
-      "Oda ndogo kabisa: vifaranga 50, ili sanduku libaki na joto."
+      "Oda ndogo kabisa: vifaranga 10."
     ],
     countryLink: "Angalia usafirishaji kwa kaunti yako",
     brEyebrow: "Orodha ya bei", brTitle: "Aina za vifaranga na bei",
     brLead: "Bei ni kwa kila kifaranga. Chagua umri unaotaka, weka idadi, kisha ongeza vifaranga kwenye oda yako.",
     asOf: "Bei zimesasishwa {date}", ageLabel: "Umri wa vifaranga",
-    ages: { d1: "Siku moja", w1: "Wiki 1", w2: "Wiki 2", w3: "Wiki 3", m1: "Mwezi 1" },
+    ages: { d1: "Siku moja", w1: "Wiki 1", w2: "Wiki 2", w3: "Wiki 3", m1: "Mwezi 1", m2: "Miezi 2", m3: "Miezi 3+" },
     tags: { eggs: "Mayai", meat: "Nyama", dual: "Mayai na nyama" },
     perChick: "kwa kifaranga", qty: "Idadi ya {breed}", fewer: "Punguza 10", more: "Ongeza 10",
     add: "Ongeza kwenye oda", added: "Imeongezwa", addedLive: "Umeongeza vifaranga {n} wa {breed} ({age}) kwenye oda yako.",
@@ -1319,7 +1372,7 @@ const T = {
     vacFoot: "Kuku wa nyama kwa kawaida huuzwa kabla ya chanjo za baadaye.",
     fqEyebrow: "Maswali", fqTitle: "Maswali ya wanunuzi",
     faq: [
-      { q: "Oda ndogo kabisa ni vifaranga wangapi?", a: "Ndani ya Kaunti ya Nyeri, vifaranga 10. Kwa kaunti nyingine, vifaranga 50, ili sanduku libaki na joto la kutosha safarini." },
+      { q: "Oda ndogo kabisa ni vifaranga wangapi?", a: "Vifaranga 10, ndani ya Kaunti ya Nyeri na kwa kaunti nyingine. Kuku wakubwa hawana kiwango cha chini." },
       { q: "Je, ni salama kusafirisha vifaranga wa siku moja mbali?", a: "Ndiyo. Kwa siku mbili hadi tatu za kwanza, kifaranga huishi kwa kiini cha yai alichokifyonza kabla ya kuanguliwa, hivyo anaweza kusafiri bila chakula wala maji. Tunawapakia kwenye masanduku yenye matundu ya hewa na kuwapandisha basi la kwanza." },
       { q: "Itakuwaje vifaranga wakifa njiani?", a: "Tutumie picha siku hiyo hiyo unapochukua sanduku. Tutakuongezea idadi hiyo hiyo ya vifaranga bure kwenye oda yako ijayo." },
       { q: "Je, vifaranga wamechanjwa?", a: "Vifaranga wa siku moja wamechanjwa dhidi ya ugonjwa wa Marek's kwenye kituo cha kutotoa. Vifaranga wakubwa wamepata chanjo zinazostahili umri wao, na tunakupa rekodi yake." },
@@ -1377,6 +1430,10 @@ const chickSvg = b => {
   const c = COLOURS[b.color] || COLOURS.yellow;
   return `<svg viewBox="0 0 64 64" aria-hidden="true" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]}"><use href="#chick"/></svg>`;
 };
+const henSvg = b => {
+  const c = COLOURS[b.color] || COLOURS.yellow;
+  return `<svg class="hen" viewBox="0 0 64 64" aria-hidden="true" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]}"><use href="#hen"/></svg>`;
+};
 const nm = b => b.name[lang] || b.name.en;
 const nt = b => b.note[lang] || b.note.en;
 const checkIcon = '<svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.6 10.4l2.9 2.9 5.9-6.4"/></svg>';
@@ -1390,9 +1447,14 @@ let lang = (() => {
   if (saved === "sw" || saved === "en") return saved;
   return (navigator.language || "").toLowerCase().startsWith("sw") ? "sw" : "en";
 })();
-let age = "d1";
 let checkCounty = "Nyeri";
-const draft = {};
+/* The two bird price lists: chicks, and grown chickens. Each has its own ages, chosen age and typed numbers. */
+const GRIDS = {
+  chicks: { grid: "#breedGrid", seg: "#ageSeg", radio: "age", ages: CHICK_AGES, age: "d1", draft: {}, qty: 10, step: 10,
+            art: b => chickSvg(b), per: "perChick", live: "addedLive", fewer: "fewer", more: "more" },
+  grown:  { grid: "#grownGrid", seg: "#grownSeg", radio: "gage", ages: GROWN_AGES, age: "m2", draft: {}, qty: 1, step: 1,
+            art: b => henSvg(b), per: "perBird", live: "addedLiveG", fewer: "fewerOne", more: "moreOne" }
+};
 const validLine = l => l && Number.isInteger(l.qty) && l.qty > 0 && (l.pid
   ? (!productsLoaded || (PBY[l.pid] && PBY[l.pid].price != null))
   : (BY_ID[l.id] && AGES.includes(l.age) && BY_ID[l.id].prices[l.age] != null));
@@ -1410,18 +1472,19 @@ function lineInfo(l) {
     return p && p.price != null ? { name: nm(p), price: p.price, sub: catName(p.cat), art: productIcon(p), chick: false } : null;
   }
   const b = BY_ID[l.id];
-  return b ? { name: nm(b), price: b.prices[l.age], sub: T[lang].ages[l.age], art: chickSvg(b), chick: true } : null;
+  const g = isGrown(l.age);
+  return b ? { name: nm(b), price: b.prices[l.age], sub: T[lang].ages[l.age], art: g ? henSvg(b) : chickSvg(b), chick: !g, grown: g } : null;
 }
 const hasLines = () => cart.some(lineInfo);
 const totals = () => {
-  let n = 0, items = 0, sum = 0;
+  let n = 0, grown = 0, items = 0, sum = 0;
   cart.forEach(l => {
     const x = lineInfo(l);
     if (!x) return;
     sum += l.qty * x.price;
-    if (x.chick) n += l.qty; else items += l.qty;
+    if (x.chick) n += l.qty; else if (x.grown) grown += l.qty; else items += l.qty;
   });
-  return { n, items, sum };
+  return { n, grown, items, sum };
 };
 const isLocal = () => form.method === "pickup" || zoneOf(form.county) === "A" || !form.county;
 const minOrder = () => (isLocal() ? SHOP.minLocal : SHOP.minCountry);
@@ -1447,36 +1510,35 @@ function renderMarkets() {
 }
 
 function renderAges() {
-  $("#ageSeg").innerHTML = AGES.map(a =>
-    `<input type="radio" name="age" id="age-${a}" value="${a}"${a === age ? " checked" : ""}><label for="age-${a}">${esc(T[lang].ages[a])}</label>`).join("");
+  Object.values(GRIDS).forEach(G => {
+    $(G.seg).innerHTML = G.ages.map(a =>
+      `<input type="radio" name="${G.radio}" id="${G.radio}-${a}" value="${a}"${a === G.age ? " checked" : ""}><label for="${G.radio}-${a}">${esc(T[lang].ages[a])}</label>`).join("");
+  });
 }
 
-function renderBreeds() {
-  if (!BREEDS.length) {
-    $("#breedGrid").innerHTML = `<p class="na">${esc(t("emptyBreeds"))}</p>`;
-    return;
-  }
-  $("#breedGrid").innerHTML = BREEDS.map(b => {
-    const p = b.prices[age];
+function birdCards(G) {
+  const list = BREEDS.filter(b => G.ages.some(a => b.prices[a] != null));
+  return list.map(b => {
+    const p = b.prices[G.age];
     const name = nm(b);
     let buy;
     if (p == null) {
-      const avail = AGES.filter(a => b.prices[a] != null);
+      const avail = G.ages.filter(a => b.prices[a] != null);
       buy = `<p class="na">${esc(t("notAtAge", { ages: avail.map(a => T[lang].ages[a]).join(", ") }))}</p>
         <button type="button" class="btn btn-quiet see-age" data-age="${avail[0]}">${esc(t("seeAge", { age: T[lang].ages[avail[0]] }))}</button>`;
     } else {
       buy = `<div class="buy-row">
-          <div><span class="price">KSh ${money(p)}</span><span class="per">${esc(t("perChick"))} · ${esc(T[lang].ages[age])}</span></div>
+          <div><span class="price">KSh ${money(p)}</span><span class="per">${esc(t(G.per))} · ${esc(T[lang].ages[G.age])}</span></div>
           <div class="stepper">
-            <button type="button" data-step="-10" aria-label="${esc(t("fewer"))}">&minus;</button>
-            <input type="number" inputmode="numeric" min="1" step="1" id="qty-${b.id}" value="${draft[b.id] || 50}" aria-label="${esc(t("qty", { breed: name }))}">
-            <button type="button" data-step="10" aria-label="${esc(t("more"))}">+</button>
+            <button type="button" data-step="-${G.step}" aria-label="${esc(t(G.fewer))}">&minus;</button>
+            <input type="number" inputmode="numeric" min="1" step="1" id="${G.radio}-qty-${b.id}" value="${G.draft[b.id] || G.qty}" aria-label="${esc(t("qty", { breed: name }))}">
+            <button type="button" data-step="${G.step}" aria-label="${esc(t(G.more))}">+</button>
           </div>
         </div>
         <button type="button" class="btn btn-forest add">${esc(t("add"))}</button>`;
     }
     return `<article class="breed" data-id="${b.id}">
-      <div class="breed-art"><span class="tag" data-k="${b.tag}">${esc(T[lang].tags[b.tag])}</span>${chickSvg(b)}</div>
+      <div class="breed-art"><span class="tag" data-k="${b.tag}">${esc(T[lang].tags[b.tag])}</span>${G.art(b)}</div>
       <div class="breed-body">
         <h3>${esc(name)}</h3>
         <p class="breed-note">${esc(nt(b))}</p>
@@ -1484,6 +1546,18 @@ function renderBreeds() {
       </div>
     </article>`;
   }).join("");
+}
+
+function renderBreeds() {
+  const chicks = birdCards(GRIDS.chicks);
+  $("#breedGrid").innerHTML = chicks || `<p class="na">${esc(t("emptyBreeds"))}</p>`;
+  const grown = birdCards(GRIDS.grown);
+  $("#grownBar").hidden = !grown;
+  $("#grownGrid").innerHTML = grown || `<div class="grown-soon">
+      <svg class="hen" viewBox="0 0 64 64" aria-hidden="true" style="--c1:#B8733A;--c2:#93592A;--c3:#93592A"><use href="#hen"/></svg>
+      <p>${esc(t("grSoon"))}</p>
+      <a class="btn btn-forest" href="${esc(waLink(t("waAskGrown")))}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>${esc(t("grAsk"))}</span></a>
+    </div>`;
 }
 
 function shopCats() {
@@ -1580,16 +1654,17 @@ function formatDate(v) {
 
 function buildMessage() {
   if (!hasLines()) return t("msgEmpty");
-  const { n, items, sum } = totals();
-  const L = [t(items ? "msgHelloAll" : "msgHello")];
+  const { n, grown, items, sum } = totals();
+  const mixed = items > 0 || grown > 0;
+  const L = [t(mixed ? "msgHelloAll" : "msgHello")];
   cart.forEach(l => {
     const x = lineInfo(l);
     if (!x) return;
-    L.push(x.chick
+    L.push(x.chick || x.grown
       ? `• ${x.name} (${x.sub}) × ${l.qty} @ KSh ${money(x.price)} = KSh ${money(x.price * l.qty)}`
       : `• ${x.name} × ${l.qty} @ KSh ${money(x.price)} = KSh ${money(x.price * l.qty)}`);
   });
-  L.push(items ? t("msgTotalAll", { total: money(sum) }) : t("msgTotal", { total: money(sum), n: money(n) }));
+  L.push(mixed ? t("msgTotalAll", { total: money(sum) }) : t("msgTotal", { total: money(sum), n: money(n) }));
   const dep = depositOf(sum);
   L.push(t("msgDeposit", { dep: money(dep), bal: money(sum - dep) }));
   L.push("");
@@ -1612,9 +1687,11 @@ function buildMessage() {
 const depositOf = sum => Math.ceil(sum / 2);
 
 function renderSummary() {
-  const { n, items, sum } = totals();
+  const { n, grown, items, sum } = totals();
   $("#totN").textContent = money(n);
-  $("#rowN").hidden = n === 0 && items > 0;
+  $("#rowN").hidden = n === 0 && (items > 0 || grown > 0);
+  $("#rowGrown").hidden = grown === 0;
+  $("#totGrown").textContent = money(grown);
   $("#rowItems").hidden = items === 0;
   $("#totItems").textContent = money(items);
   $("#totSum").textContent = "KSh " + money(sum);
@@ -1643,9 +1720,9 @@ function renderSummary() {
 }
 
 function renderOrderBar() {
-  const { n, items, sum } = totals();
-  $("#obText").textContent = items ? t("obTextAll", { total: money(sum) }) : t("obText", { n: money(n), total: money(sum) });
-  $("#orderbar").hidden = !((n > 0 || items > 0) && !orderInView && !ed);
+  const { n, grown, items, sum } = totals();
+  $("#obText").textContent = items || grown ? t("obTextAll", { total: money(sum) }) : t("obText", { n: money(n), total: money(sum) });
+  $("#orderbar").hidden = !((n > 0 || grown > 0 || items > 0) && !orderInView && !ed);
 }
 
 function renderCountyMenus() {
@@ -1774,41 +1851,43 @@ $$(".lang button").forEach(b => b.addEventListener("click", () => {
   renderAll();
 }));
 
-$("#ageSeg").addEventListener("change", e => {
-  if (e.target.name === "age") { age = e.target.value; renderBreeds(); }
-});
-
-$("#breedGrid").addEventListener("click", e => {
-  const card = e.target.closest(".breed");
-  if (!card) return;
-  const id = card.dataset.id, input = card.querySelector("input");
-  const step = e.target.closest("[data-step]");
-  if (step && input) {
-    const v = Math.max(1, (parseInt(input.value, 10) || 0) + parseInt(step.dataset.step, 10));
-    input.value = v; draft[id] = v;
-    return;
-  }
-  const see = e.target.closest(".see-age");
-  if (see) { age = see.dataset.age; renderAges(); renderBreeds(); return; }
-  const add = e.target.closest(".add");
-  if (add && input) {
-    const q = parseInt(input.value, 10);
-    if (!(q > 0)) { input.focus(); return; }
-    const ex = cart.find(l => l.id === id && l.age === age);
-    if (ex) ex.qty += q; else cart.push({ id, age, qty: q });
-    saveCart(); renderCart(); renderSummary(); clearErrors();
-    add.classList.add("is-added");
-    add.textContent = t("added") + " ✓";
-    clearTimeout(add._t);
-    add._t = setTimeout(() => { add.classList.remove("is-added"); add.textContent = t("add"); }, 1500);
-    announce(t("addedLive", { n: q, breed: nm(BY_ID[id]), age: T[lang].ages[age] }));
-  }
-});
-$("#breedGrid").addEventListener("input", e => {
-  const card = e.target.closest(".breed");
-  if (!card || !e.target.matches("input")) return;
-  const v = parseInt(e.target.value, 10);
-  if (v > 0) draft[card.dataset.id] = v;
+Object.values(GRIDS).forEach(G => {
+  $(G.seg).addEventListener("change", e => {
+    if (e.target.name === G.radio) { G.age = e.target.value; renderBreeds(); }
+  });
+  $(G.grid).addEventListener("click", e => {
+    const card = e.target.closest(".breed");
+    if (!card) return;
+    const id = card.dataset.id, input = card.querySelector("input");
+    const step = e.target.closest("[data-step]");
+    if (step && input) {
+      const v = Math.max(1, (parseInt(input.value, 10) || 0) + parseInt(step.dataset.step, 10));
+      input.value = v; G.draft[id] = v;
+      return;
+    }
+    const see = e.target.closest(".see-age");
+    if (see) { G.age = see.dataset.age; renderAges(); renderBreeds(); return; }
+    const add = e.target.closest(".add");
+    if (add && input) {
+      const q = parseInt(input.value, 10);
+      if (!(q > 0)) { input.focus(); return; }
+      const age = G.age;
+      const ex = cart.find(l => l.id === id && l.age === age);
+      if (ex) ex.qty += q; else cart.push({ id, age, qty: q });
+      saveCart(); renderCart(); renderSummary(); clearErrors();
+      add.classList.add("is-added");
+      add.textContent = t("added") + " ✓";
+      clearTimeout(add._t);
+      add._t = setTimeout(() => { add.classList.remove("is-added"); add.textContent = t("add"); }, 1500);
+      announce(t(G.live, { n: q, breed: nm(BY_ID[id]), age: T[lang].ages[age] }));
+    }
+  });
+  $(G.grid).addEventListener("input", e => {
+    const card = e.target.closest(".breed");
+    if (!card || !e.target.matches("input")) return;
+    const v = parseInt(e.target.value, 10);
+    if (v > 0) G.draft[card.dataset.id] = v;
+  });
 });
 
 $("#catSeg").addEventListener("click", e => {
@@ -2015,6 +2094,8 @@ function catalogFromSheet(text) {
     else if (/1week|week1|wiki1/.test(k)) f = "w1";
     else if (/2week|week2|wiki2/.test(k)) f = "w2";
     else if (/3week|week3|wiki3/.test(k)) f = "w3";
+    else if (/2month|month2|miezi2/.test(k)) f = "m2";
+    else if (/3month|month3|miezi3|grown|mature|wakubwa/.test(k)) f = "m3";
     else if (/1month|month1|mwezi/.test(k)) f = "m1";
     else if (/kept|purpose|wanafugwa/.test(k)) f = "tag";
     else if (/colo|rangi/.test(k)) f = "color";
