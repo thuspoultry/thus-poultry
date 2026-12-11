@@ -440,6 +440,9 @@ p{margin:0}
 .app-card .app-text{flex:1 1 220px}
 .app-card strong{display:block;color:var(--hero-ink);font-family:var(--f-display);font-size:1.15rem}
 .app-card p{margin:4px 0 0;font-size:.95rem}
+.app-card .btn{flex:none}
+.app-steps{flex:1 1 100%;margin:4px 0 0;padding:14px 16px 14px 36px;border-radius:12px;background:rgba(0,0,0,.18);color:var(--hero-ink);font-size:.98rem;line-height:1.5}
+.app-steps li+li{margin-top:8px}
 .foot-in p{font-size:.95rem;max-width:52ch}
 
 /* Owner price editor */
@@ -915,9 +918,10 @@ p{margin:0}
       <img src="/icon-192.png" alt="" width="60" height="60">
       <div class="app-text">
         <strong data-t="appTitle">Get the THU's Poultry app</strong>
-        <p id="appHow" data-t="appMenu"></p>
+        <p id="appHow"></p>
       </div>
-      <button type="button" class="btn btn-yolk btn-sm" id="appInstall" data-t="appBtn" hidden>Install app</button>
+      <button type="button" class="btn btn-yolk btn-sm" id="appInstall" aria-expanded="false" aria-controls="appSteps">Install app</button>
+      <ol class="app-steps" id="appSteps" hidden></ol>
     </div>
   </div>
   <div class="wrap foot-in">
@@ -1236,7 +1240,18 @@ const T = {
     ctFarm: "Farm", ctHours: "Open", ctHoursV: "Monday to Saturday, 7 am to 6 pm. Sunday by appointment.",
     ctCall: "Call or SMS", ctWa: "WhatsApp", ctTill: "M-Pesa Till", ctMap: "Open in Google Maps",
     footTag: "Healthy chicks from one day old. Nyeri and all of Kenya.",
-    appTitle: "Get the THU's Poultry app", appBtn: "Install app",
+    appTitle: "Get the THU's Poultry app", appBtn: "Install app", appBtnHow: "How to install",
+    appShort: "Free. Put THU's Poultry on your phone's home screen, like any other app.",
+    appStepsInApp: ["This page is open inside another app (like WhatsApp or Facebook), which cannot install apps.",
+      "Tap \u22ee or \u2026 at the top right and choose \u201cOpen in Chrome\u201d or \u201cOpen in browser\u201d.",
+      "In Chrome, scroll down to this box again and tap \u201cInstall app\u201d."],
+    appStepsAndroid: ["Open this page in the Chrome app: thus-poultry.vercel.app",
+      "Tap \u22ee at the top right of Chrome. If you can't see it, scroll up a little.",
+      "Tap \u201cAdd to Home screen\u201d or \u201cInstall app\u201d, then tap \u201cInstall\u201d or \u201cAdd\u201d.",
+      "The THU's Poultry icon appears on your home screen."],
+    appStepsIos: ["Open this page in Safari: thus-poultry.vercel.app",
+      "Tap the Share button (the square with an arrow) at the bottom of the screen.",
+      "Scroll down, tap \u201cAdd to Home Screen\u201d, then tap \u201cAdd\u201d."],
     appAndroid: "Free. Put it on your phone's home screen for quick ordering, even on a weak network.",
     appIos: "On iPhone, open this page in Safari, tap the Share button (the square with an arrow), then \u201cAdd to Home Screen\u201d.",
     appMenu: "Free. Open your browser menu (\u22ee) and tap \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.",
@@ -1410,7 +1425,18 @@ const T = {
     ctFarm: "Shamba", ctHours: "Saa za kazi", ctHoursV: "Jumatatu hadi Jumamosi, saa 1 asubuhi hadi saa 12 jioni. Jumapili kwa miadi.",
     ctCall: "Simu au SMS", ctWa: "WhatsApp", ctTill: "M-Pesa Till", ctMap: "Fungua kwenye Google Maps",
     footTag: "Vifaranga wenye afya kuanzia siku moja. Nyeri na Kenya nzima.",
-    appTitle: "Pata app ya THU's Poultry", appBtn: "Weka app",
+    appTitle: "Pata app ya THU's Poultry", appBtn: "Weka app", appBtnHow: "Jinsi ya kuweka",
+    appShort: "Ni bure. Weka THU's Poultry kwenye skrini ya simu yako, kama app nyingine yoyote.",
+    appStepsInApp: ["Ukurasa huu umefunguliwa ndani ya app nyingine (kama WhatsApp au Facebook), ambayo haiwezi kuweka app.",
+      "Gusa \u22ee au \u2026 juu kulia, kisha chagua \u201cOpen in Chrome\u201d au \u201cOpen in browser\u201d.",
+      "Kwenye Chrome, shuka hadi kisanduku hiki tena na ugusa \u201cWeka app\u201d."],
+    appStepsAndroid: ["Fungua ukurasa huu kwenye app ya Chrome: thus-poultry.vercel.app",
+      "Gusa \u22ee juu kulia ya Chrome. Kama huioni, panda juu kidogo.",
+      "Gusa \u201cAdd to Home screen\u201d au \u201cInstall app\u201d, kisha gusa \u201cInstall\u201d au \u201cAdd\u201d.",
+      "Alama ya THU's Poultry itaonekana kwenye skrini ya simu yako."],
+    appStepsIos: ["Fungua ukurasa huu kwenye Safari: thus-poultry.vercel.app",
+      "Gusa kitufe cha Share (mraba wenye mshale) chini ya skrini.",
+      "Shuka chini, gusa \u201cAdd to Home Screen\u201d, kisha gusa \u201cAdd\u201d."],
     appAndroid: "Ni bure. Iweke kwenye skrini ya simu yako uagize haraka, hata mtandao ukiwa dhaifu.",
     appIos: "Kwenye iPhone, fungua ukurasa huu kwa Safari, gusa kitufe cha Share (mraba wenye mshale), kisha \u201cAdd to Home Screen\u201d.",
     appMenu: "Ni bure. Fungua menyu ya kivinjari (\u22ee) kisha gusa \u201cInstall app\u201d au \u201cAdd to Home screen\u201d.",
@@ -1837,8 +1863,27 @@ function fillForm() {
   $("#f-notes").value = form.notes;
 }
 
+/* The "Get the app" card: an install button where the browser offers one, step-by-step help everywhere else. */
+var APP = {
+  prompt: null, open: false,
+  installed: matchMedia("(display-mode: standalone)").matches || navigator.standalone === true,
+  ios: /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1),
+  inApp: /; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent)
+};
+function renderAppCard() {
+  const card = $("#appCard"), btn = $("#appInstall"), how = $("#appHow"), steps = $("#appSteps");
+  if (!card || APP.installed) { if (card) card.hidden = true; return; }
+  card.hidden = false;
+  how.textContent = t(APP.prompt ? "appAndroid" : "appShort");
+  btn.textContent = t(APP.prompt ? "appBtn" : "appBtnHow");
+  const list = APP.inApp ? "appStepsInApp" : APP.ios ? "appStepsIos" : "appStepsAndroid";
+  steps.innerHTML = T[lang][list].map(x => `<li>${esc(x)}</li>`).join("");
+  steps.hidden = !!APP.prompt || !APP.open;
+  btn.setAttribute("aria-expanded", String(!steps.hidden));
+}
 function renderAll() {
   renderStatic();
+  renderAppCard();
   renderMarkets();
   renderAges();
   renderBreeds();
@@ -2473,28 +2518,20 @@ renderSummary();
 initOwnerTools(loadCatalog());
 
 /* ===== Install as an app on the phone ===== */
-(function appInstall() {
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("/sw.js").catch(() => {});
-  const card = $("#appCard"), btn = $("#appInstall"), how = $("#appHow");
-  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-  if (installed) return;
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  let promptEvt = null;
-  const show = key => { how.dataset.t = key; how.textContent = t(key); card.hidden = false; };
-  window.addEventListener("beforeinstallprompt", e => {
-    e.preventDefault();
-    promptEvt = e;
-    btn.hidden = false;
-    show("appAndroid");
-  });
-  btn.addEventListener("click", () => {
-    if (!promptEvt) return;
-    promptEvt.prompt();
-    promptEvt.userChoice.finally(() => { promptEvt = null; btn.hidden = true; show("appMenu"); });
-  });
-  window.addEventListener("appinstalled", () => { card.hidden = true; });
-  show(ios ? "appIos" : "appMenu");
-})();
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("/sw.js").catch(() => {});
+$("#appInstall").addEventListener("click", () => {
+  if (APP.prompt) {
+    const evt = APP.prompt;
+    evt.prompt();
+    evt.userChoice.finally(() => { APP.prompt = null; renderAppCard(); });
+    return;
+  }
+  APP.open = !APP.open;
+  renderAppCard();
+});
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); APP.prompt = e; APP.open = false; renderAppCard(); });
+window.addEventListener("appinstalled", () => { APP.installed = true; renderAppCard(); });
+renderAppCard();
 loadProducts();
 })();
 </script>
