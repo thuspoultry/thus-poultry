@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#173F2A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="THU's Poultry">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="THU's Poultry · Vifaranga, Nyeri">
 <meta property="og:description" content="Healthy day-old and older chicks from Nyeri: Improved Kienyeji, Kuroiler, Sasso, layers, broilers and more. Same-day delivery in Nyeri County, sent to all 47 counties. Order on WhatsApp.">
@@ -429,6 +435,11 @@ p{margin:0}
 .site-foot{background:var(--hero);color:var(--hero-muted);margin-top:24px}
 .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 32px;padding-block:36px 110px}
 .foot-in .brand-name{color:var(--hero-ink)}
+.app-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:30px;padding:18px 20px;border-radius:18px;background:rgba(245,242,228,.07);border:1px solid var(--hero-line)}
+.app-card img{width:60px;height:60px;border-radius:14px;flex:none}
+.app-card .app-text{flex:1 1 220px}
+.app-card strong{display:block;color:var(--hero-ink);font-family:var(--f-display);font-size:1.15rem}
+.app-card p{margin:4px 0 0;font-size:.95rem}
 .foot-in p{font-size:.95rem;max-width:52ch}
 
 /* Owner price editor */
@@ -899,6 +910,16 @@ p{margin:0}
 </main>
 
 <footer class="site-foot">
+  <div class="wrap">
+    <div class="app-card" id="appCard" hidden>
+      <img src="/icon-192.png" alt="" width="60" height="60">
+      <div class="app-text">
+        <strong data-t="appTitle">Get the THU's Poultry app</strong>
+        <p id="appHow" data-t="appMenu"></p>
+      </div>
+      <button type="button" class="btn btn-yolk btn-sm" id="appInstall" data-t="appBtn" hidden>Install app</button>
+    </div>
+  </div>
   <div class="wrap foot-in">
     <div>
       <span class="brand-name" data-shop="name">THU's Poultry</span>
@@ -1215,6 +1236,10 @@ const T = {
     ctFarm: "Farm", ctHours: "Open", ctHoursV: "Monday to Saturday, 7 am to 6 pm. Sunday by appointment.",
     ctCall: "Call or SMS", ctWa: "WhatsApp", ctTill: "M-Pesa Till", ctMap: "Open in Google Maps",
     footTag: "Healthy chicks from one day old. Nyeri and all of Kenya.",
+    appTitle: "Get the THU's Poultry app", appBtn: "Install app",
+    appAndroid: "Free. Put it on your phone's home screen for quick ordering, even on a weak network.",
+    appIos: "On iPhone, open this page in Safari, tap the Share button (the square with an arrow), then \u201cAdd to Home Screen\u201d.",
+    appMenu: "Free. Open your browser menu (\u22ee) and tap \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.",
     footNote: "Prices and delivery times are a guide; we confirm both when you order.",
     emptyBreeds: "Our price list is being updated. Call or WhatsApp us for today's prices.",
     colours: { yellow: "Yellow", golden: "Golden", speckled: "Speckled brown", striped: "Striped", rainbow: "Multicolour", red: "Red-brown", brown: "Brown", black: "Black" },
@@ -1385,6 +1410,10 @@ const T = {
     ctFarm: "Shamba", ctHours: "Saa za kazi", ctHoursV: "Jumatatu hadi Jumamosi, saa 1 asubuhi hadi saa 12 jioni. Jumapili kwa miadi.",
     ctCall: "Simu au SMS", ctWa: "WhatsApp", ctTill: "M-Pesa Till", ctMap: "Fungua kwenye Google Maps",
     footTag: "Vifaranga wenye afya kuanzia siku moja. Nyeri na Kenya nzima.",
+    appTitle: "Pata app ya THU's Poultry", appBtn: "Weka app",
+    appAndroid: "Ni bure. Iweke kwenye skrini ya simu yako uagize haraka, hata mtandao ukiwa dhaifu.",
+    appIos: "Kwenye iPhone, fungua ukurasa huu kwa Safari, gusa kitufe cha Share (mraba wenye mshale), kisha \u201cAdd to Home Screen\u201d.",
+    appMenu: "Ni bure. Fungua menyu ya kivinjari (\u22ee) kisha gusa \u201cInstall app\u201d au \u201cAdd to Home screen\u201d.",
     footNote: "Bei na muda wa usafiri ni makadirio; tunathibitisha vyote unapoagiza.",
     emptyBreeds: "Orodha yetu ya bei inasasishwa. Tupigie au tuandikie WhatsApp upate bei za leo.",
     colours: { yellow: "Njano", golden: "Dhahabu", speckled: "Kahawia yenye madoa", striped: "Yenye mistari", rainbow: "Rangi nyingi", red: "Kahawia-nyekundu", brown: "Kahawia", black: "Nyeusi" },
@@ -2442,6 +2471,30 @@ renderAll();
 fillForm();
 renderSummary();
 initOwnerTools(loadCatalog());
+
+/* ===== Install as an app on the phone ===== */
+(function appInstall() {
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("/sw.js").catch(() => {});
+  const card = $("#appCard"), btn = $("#appInstall"), how = $("#appHow");
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (installed) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let promptEvt = null;
+  const show = key => { how.dataset.t = key; how.textContent = t(key); card.hidden = false; };
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    promptEvt = e;
+    btn.hidden = false;
+    show("appAndroid");
+  });
+  btn.addEventListener("click", () => {
+    if (!promptEvt) return;
+    promptEvt.prompt();
+    promptEvt.userChoice.finally(() => { promptEvt = null; btn.hidden = true; show("appMenu"); });
+  });
+  window.addEventListener("appinstalled", () => { card.hidden = true; });
+  show(ios ? "appIos" : "appMenu");
+})();
 loadProducts();
 })();
 </script>
